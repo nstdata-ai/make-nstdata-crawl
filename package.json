@@ -13,7 +13,7 @@
     "examples": "node scripts/blueprints.mjs"
   },
   "author": "Nstdata",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "dependencies": {
     "@makehq/sdk": "1.23.0"

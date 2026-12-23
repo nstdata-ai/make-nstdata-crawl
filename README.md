@@ -51,4 +51,4 @@ A new scrape or crawl can consume Nstdata credits. Keep the task ID and check th
 
 [Build and test](docs/development.en.md) · [Data handling](PRIVACY.md) · [REST API](https://docs.nstdata.io/docs/crawl/workflow) · [Remote MCP](https://docs.nstdata.io/docs/mcp-server/remote) · [Support](mailto:developer@nstdata.io)
 
-The project retains its `UNLICENSED` designation. [Third-party notices](NOTICE.md) apply to the bundled tooling.
+[MIT license](LICENSE) · [Third-party notices](NOTICE.md)

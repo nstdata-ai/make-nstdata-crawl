@@ -1,8 +1,8 @@
 # Licensing and acknowledgments
 
-The Nstdata Crawl integration retains the `UNLICENSED` designation in [package.json](package.json). No open-source license is granted for Nstdata's code, documentation, examples or brand assets by this repository. Contact [Nstdata](mailto:developer@nstdata.io) for permission inquiries.
+Nstdata Crawl for Make is licensed under the [MIT License](LICENSE). Copyright (c) 2026 nstdata-ai.
 
-本项目保留 `UNLICENSED` 标记。Nstdata 自有的代码、文档、示例和品牌素材未通过本仓库授予开源许可。授权事宜请[联系 Nstdata](mailto:developer@nstdata.io)。
+Nstdata Crawl for Make 采用 [MIT 许可证](LICENSE)。第三方组件保留各自的许可证和版权声明，详见下文。
 
 ## Brand assets
 

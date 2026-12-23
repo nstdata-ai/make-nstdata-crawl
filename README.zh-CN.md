@@ -51,4 +51,4 @@ REST 列表模块会逐页输出结果包。OAuth 批量模块一次输出一个
 
 [构建与测试](docs/development.zh-CN.md) · [数据处理说明](PRIVACY.zh-CN.md) · [REST 文档](https://docs.nstdata.io/docs/crawl/workflow) · [远程 MCP](https://docs.nstdata.io/docs/mcp-server/remote) · [技术支持](mailto:developer@nstdata.io)
 
-项目保留原有 `UNLICENSED` 标记。随附的第三方工具适用各自的[许可说明](NOTICE.md)。
+[MIT 许可证](LICENSE) · [第三方许可说明](NOTICE.md)
