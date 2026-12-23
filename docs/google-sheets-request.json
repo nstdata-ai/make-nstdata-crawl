@@ -1,0 +1,1423 @@
+{
+  "properties": {
+    "title": "Nstdata · Amazon Competitor Monitor",
+    "locale": "en_US",
+    "timeZone": "Etc/UTC"
+  },
+  "sheets": [
+    {
+      "properties": {
+        "title": "Watchlist",
+        "sheetId": 1,
+        "gridProperties": {
+          "columnCount": 4,
+          "rowCount": 200,
+          "frozenRowCount": 1,
+          "frozenColumnCount": 2
+        },
+        "tabColorStyle": {
+          "rgbColor": {
+            "red": 0.09411764705882353,
+            "green": 0.3058823529411765,
+            "blue": 0.6549019607843137
+          }
+        }
+      },
+      "data": [
+        {
+          "startRow": 0,
+          "startColumn": 0,
+          "columnMetadata": [
+            {
+              "pixelSize": 115
+            },
+            {
+              "pixelSize": 180
+            },
+            {
+              "pixelSize": 430
+            },
+            {
+              "pixelSize": 155
+            }
+          ],
+          "rowMetadata": [
+            {
+              "pixelSize": 34
+            }
+          ],
+          "rowData": [
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Enabled"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Label"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Product URL"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Drop threshold"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                }
+              ]
+            },
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "boolValue": true
+                  },
+                  "dataValidation": {
+                    "condition": {
+                      "type": "BOOLEAN"
+                    },
+                    "strict": true,
+                    "showCustomUi": true
+                  },
+                  "userEnteredFormat": {
+                    "textFormat": {
+                      "foregroundColor": {
+                        "red": 0.09411764705882353,
+                        "green": 0.3058823529411765,
+                        "blue": 0.6549019607843137
+                      }
+                    }
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Sample 1"
+                  },
+                  "userEnteredFormat": {
+                    "textFormat": {
+                      "foregroundColor": {
+                        "red": 0.09411764705882353,
+                        "green": 0.3058823529411765,
+                        "blue": 0.6549019607843137
+                      }
+                    }
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "https://www.amazon.co.jp/-/en/dp/B00MNV8E0C"
+                  },
+                  "userEnteredFormat": {
+                    "textFormat": {
+                      "foregroundColor": {
+                        "red": 0.09411764705882353,
+                        "green": 0.3058823529411765,
+                        "blue": 0.6549019607843137
+                      }
+                    }
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "numberValue": 0.1
+                  },
+                  "note": "0.10 = 10%. Defaults to 10% when blank.",
+                  "userEnteredFormat": {
+                    "textFormat": {
+                      "foregroundColor": {
+                        "red": 0.09411764705882353,
+                        "green": 0.3058823529411765,
+                        "blue": 0.6549019607843137
+                      }
+                    },
+                    "numberFormat": {
+                      "type": "PERCENT",
+                      "pattern": "0.00%"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "boolValue": true
+                  },
+                  "dataValidation": {
+                    "condition": {
+                      "type": "BOOLEAN"
+                    },
+                    "strict": true,
+                    "showCustomUi": true
+                  },
+                  "userEnteredFormat": {
+                    "textFormat": {
+                      "foregroundColor": {
+                        "red": 0.09411764705882353,
+                        "green": 0.3058823529411765,
+                        "blue": 0.6549019607843137
+                      }
+                    }
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Sample 2"
+                  },
+                  "userEnteredFormat": {
+                    "textFormat": {
+                      "foregroundColor": {
+                        "red": 0.09411764705882353,
+                        "green": 0.3058823529411765,
+                        "blue": 0.6549019607843137
+                      }
+                    }
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "https://www.amazon.co.jp/-/en/dp/B00O869KJE"
+                  },
+                  "userEnteredFormat": {
+                    "textFormat": {
+                      "foregroundColor": {
+                        "red": 0.09411764705882353,
+                        "green": 0.3058823529411765,
+                        "blue": 0.6549019607843137
+                      }
+                    }
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "numberValue": 0.1
+                  },
+                  "note": "0.10 = 10%. Defaults to 10% when blank.",
+                  "userEnteredFormat": {
+                    "textFormat": {
+                      "foregroundColor": {
+                        "red": 0.09411764705882353,
+                        "green": 0.3058823529411765,
+                        "blue": 0.6549019607843137
+                      }
+                    },
+                    "numberFormat": {
+                      "type": "PERCENT",
+                      "pattern": "0.00%"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "basicFilter": {
+        "range": {
+          "sheetId": 1,
+          "startRowIndex": 0,
+          "startColumnIndex": 0,
+          "endColumnIndex": 4
+        }
+      }
+    },
+    {
+      "properties": {
+        "title": "History",
+        "sheetId": 2,
+        "gridProperties": {
+          "columnCount": 28,
+          "rowCount": 2000,
+          "frozenRowCount": 1,
+          "frozenColumnCount": 2
+        },
+        "tabColorStyle": {
+          "rgbColor": {
+            "red": 0.09019607843137255,
+            "green": 0.1843137254901961,
+            "blue": 0.2627450980392157
+          }
+        }
+      },
+      "data": [
+        {
+          "startRow": 0,
+          "startColumn": 0,
+          "columnMetadata": [
+            {
+              "pixelSize": 216
+            },
+            {
+              "pixelSize": 143
+            },
+            {
+              "pixelSize": 135
+            },
+            {
+              "pixelSize": 93
+            },
+            {
+              "pixelSize": 91
+            },
+            {
+              "pixelSize": 94
+            },
+            {
+              "pixelSize": 93
+            },
+            {
+              "pixelSize": 101
+            },
+            {
+              "pixelSize": 185
+            },
+            {
+              "pixelSize": 151
+            },
+            {
+              "pixelSize": 325
+            },
+            {
+              "pixelSize": 193
+            },
+            {
+              "pixelSize": 71
+            },
+            {
+              "pixelSize": 97
+            },
+            {
+              "pixelSize": 190
+            },
+            {
+              "pixelSize": 177
+            },
+            {
+              "pixelSize": 345
+            },
+            {
+              "pixelSize": 160
+            },
+            {
+              "pixelSize": 65
+            },
+            {
+              "pixelSize": 270
+            },
+            {
+              "pixelSize": 251
+            },
+            {
+              "pixelSize": 430
+            },
+            {
+              "pixelSize": 145
+            },
+            {
+              "pixelSize": 137
+            },
+            {
+              "pixelSize": 175
+            },
+            {
+              "pixelSize": 170
+            },
+            {
+              "pixelSize": 157
+            },
+            {
+              "pixelSize": 222
+            }
+          ],
+          "rowMetadata": [
+            {
+              "pixelSize": 34
+            }
+          ],
+          "rowData": [
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Time UTC"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Market"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "ASIN"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Currency"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Price"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Previous"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Change"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Threshold"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Status"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Decision"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Product"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Brand"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Stars"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Ratings"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Monthly"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Availability"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Price source"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Quoted price"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "HTTP"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "URL"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Subject"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Email preview"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Label"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Delivery mode"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Seller ID"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Requested country"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Price check"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Compared UTC"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "basicFilter": {
+        "range": {
+          "sheetId": 2,
+          "startRowIndex": 0,
+          "startColumnIndex": 0,
+          "endColumnIndex": 28
+        }
+      },
+      "conditionalFormats": [
+        {
+          "ranges": [
+            {
+              "sheetId": 2,
+              "startRowIndex": 1,
+              "startColumnIndex": 3,
+              "endColumnIndex": 10
+            }
+          ],
+          "booleanRule": {
+            "condition": {
+              "type": "CUSTOM_FORMULA",
+              "values": [
+                {
+                  "userEnteredValue": "=AND($A2<>\"\",$J2=\"price_drop\")"
+                }
+              ]
+            },
+            "format": {
+              "backgroundColor": {
+                "red": 0.8196078431372549,
+                "green": 0.9568627450980393,
+                "blue": 0.8862745098039215
+              }
+            }
+          }
+        },
+        {
+          "ranges": [
+            {
+              "sheetId": 2,
+              "startRowIndex": 1,
+              "startColumnIndex": 3,
+              "endColumnIndex": 10
+            }
+          ],
+          "booleanRule": {
+            "condition": {
+              "type": "CUSTOM_FORMULA",
+              "values": [
+                {
+                  "userEnteredValue": "=AND($A2<>\"\",$I2<>\"ok\")"
+                }
+              ]
+            },
+            "format": {
+              "backgroundColor": {
+                "red": 1,
+                "green": 0.9333333333333333,
+                "blue": 0.807843137254902
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "properties": {
+        "title": "Alerts",
+        "sheetId": 3,
+        "gridProperties": {
+          "columnCount": 11,
+          "rowCount": 2000,
+          "frozenRowCount": 1,
+          "frozenColumnCount": 2
+        },
+        "tabColorStyle": {
+          "rgbColor": {
+            "red": 0.058823529411764705,
+            "green": 0.4392156862745098,
+            "blue": 0.41568627450980394
+          }
+        }
+      },
+      "data": [
+        {
+          "startRow": 0,
+          "startColumn": 0,
+          "columnMetadata": [
+            {
+              "pixelSize": 220
+            },
+            {
+              "pixelSize": 143
+            },
+            {
+              "pixelSize": 138
+            },
+            {
+              "pixelSize": 98
+            },
+            {
+              "pixelSize": 94
+            },
+            {
+              "pixelSize": 98
+            },
+            {
+              "pixelSize": 100
+            },
+            {
+              "pixelSize": 142
+            },
+            {
+              "pixelSize": 285
+            },
+            {
+              "pixelSize": 470
+            },
+            {
+              "pixelSize": 350
+            }
+          ],
+          "rowMetadata": [
+            {
+              "pixelSize": 34
+            }
+          ],
+          "rowData": [
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Time UTC"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Market"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "ASIN"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Currency"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Price"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Previous"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Change (%)"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Delivery mode"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Subject"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Email preview"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "URL"
+                  },
+                  "userEnteredFormat": {
+                    "backgroundColor": {
+                      "red": 0.09019607843137255,
+                      "green": 0.1843137254901961,
+                      "blue": 0.2627450980392157
+                    },
+                    "textFormat": {
+                      "bold": true,
+                      "foregroundColor": {
+                        "red": 1,
+                        "green": 1,
+                        "blue": 1
+                      }
+                    },
+                    "verticalAlignment": "MIDDLE",
+                    "horizontalAlignment": "LEFT"
+                  }
+                }
+              ]
+            },
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "formulaValue": "=IFNA(FILTER({History!A2:F,TEXT(History!G2:G,\"0.00%\"),History!X2:X,History!U2:V,History!T2:T},History!J2:J=\"price_drop\"),\"No price drops yet\")"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

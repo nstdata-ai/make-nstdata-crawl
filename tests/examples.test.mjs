@@ -8,8 +8,13 @@ test('documented page output tracks the module sample', () => {
   assert.deepEqual(json('examples/results/page.json'), json('app/modules/scrapePage/samples.json'));
 });
 
-test('the exported preview reproduces the tutorial at the exact drop threshold without sending', () => {
-  const { flow } = json('examples/workflows/amazon-monitor-preview.blueprint.json');
+test('the monitor in default preview mode reproduces the tutorial at the exact drop threshold without sending', () => {
+  const { flow } = json('examples/workflows/amazon-monitor-gmail.blueprint.json');
+  const config = Object.fromEntries(
+    flow.find((m) => m.id === 8).mapper.variables.map((v) => [v.name, v.value]),
+  );
+  assert.equal(config.emailMode, 'PREVIEW');
+  assert.equal(config.recipient, 'alerts@example.invalid');
   const module = flow.find((m) => m.id === 5);
   const execute = new Function('input', module.mapper.codeEditorJavascript);
   const asin = 'B00O869KJE';
@@ -46,7 +51,8 @@ test('the exported preview reproduces the tutorial at the exact drop threshold w
     httpStatus: 200,
     scrapeStatus: 'completed',
     threshold: 0.1,
-    emailMode: module.mapper.input.find((p) => p.name === 'emailMode').value,
+    emailMode: config.emailMode,
+    recipient: config.recipient,
   };
   const initial = execute({ ...input, prior: {} });
   assert.equal(initial.decision, 'baseline');
@@ -56,9 +62,16 @@ test('the exported preview reproduces the tutorial at the exact drop threshold w
   });
   const expected = json('examples/results/price-drop.json');
   assert.deepEqual(Object.fromEntries(Object.keys(expected).map((k) => [k, observation[k]])), expected);
+  const gmail = flow.find((m) => m.module.startsWith('google-email:'));
+  const values = {
+    '{{8.emailMode}}': config.emailMode,
+    '{{5.result.dispatch}}': observation.dispatch,
+    '{{5.result.decision}}': observation.decision,
+  };
   assert.equal(
-    flow.some((m) => m.module.startsWith('google-email:')),
+    gmail.filter.conditions.some((group) => group.every((rule) => values[rule.a] === rule.b)),
     false,
   );
+  assert.equal(observation.recipient, '');
   assert.equal(execute({ ...input, prior: { 'JPY@JP@OTHERSELLER': { price: 720 } } }).decision, 'new_offer');
 });

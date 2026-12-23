@@ -2,28 +2,32 @@
 
 [简体中文](amazon.zh-CN.md) · [Blueprint import](../examples/workflows/README.md) · [Data handling](../PRIVACY.md)
 
-Use the API key modules, Make Code and Google Sheets. The preview scenario has no Gmail module. Only use pages you may access and follow the site's terms. Start with two products and keep scheduling off while you check the results.
+**[Download the full workflow](../examples/workflows/amazon-monitor-gmail.blueprint.json)** · [Spreadsheet request body](google-sheets-request.json)
+
+Use one Make scenario for batch checks, price history, alert previews and optional Gmail delivery. It requires the Nstdata Crawl API key modules, Make Code, Google Sheets and Gmail. Keep scheduling off while testing. Only access pages you are authorized to process and follow the site's terms.
 
 ```mermaid
 flowchart LR
   A[Watchlist and History] --> B[Validate and deduplicate]
-  B --> C[One request per product]
-  C --> D[Check product, seller and price]
+  B --> C[Fetch each listing]
+  C --> D[Verify the offer and compare prices]
   D --> E[Append to History]
-  E -->|Verified price drop| F[Preview in Alerts]
+  E -->|Qualifying drop| F[Alerts in Sheets]
+  E -->|Qualifying drop and LIVE| G[Gmail]
 ```
 
-## 1. Pick a starting point
+## 1. Prepare the spreadsheet once
 
-- [Snapshot](../examples/workflows/amazon-snapshot.blueprint.json) reads Markdown and extracts display text. Check the page manually before relying on a displayed price.
-- [Batch check](../examples/workflows/amazon-batch.blueprint.json) reads two product pages with real requests. The `simulation` field uses a made-up previous price for a preview when extraction succeeds. This scenario has no storage or email.
-- For comparisons across runs, follow the next steps. The workbook initializer and the monitor are **separate scenarios**.
+If you already have a workbook created with this layout, use its ID and skip to step 2. The monitor checks the numeric tab IDs and header names. Renaming three blank tabs alone will fail these checks.
 
-## 2. Create a test workbook
+1. In an empty Make scenario, add a temporary **Google Sheets → Make an API Call** module and select a Google connection with spreadsheet creation access.
+2. Set **Method** to `POST`, **URL** to `/spreadsheets` and a header named `Content-Type` to `application/json`. Open [google-sheets-request.json](google-sheets-request.json), copy its full raw contents into **Body** and save the module. This file is a [Google Sheets API request](https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets/create).
+3. Right-click the module and choose **Run this module only** once. Every execution creates a new spreadsheet. Save `spreadsheetId` from the response body or copy the part between `/d/` and `/edit` in the Sheets URL.
+4. Remove the temporary module before importing the workflow into the empty canvas. You only need to keep the monitoring scenario.
 
-Import [Create sheet](../examples/workflows/amazon-create-sheet.blueprint.json), connect Google Sheets and click **Run once**. Each run creates a new spreadsheet. Save the returned `spreadsheetId` or copy the part between `/d/` and `/edit` in the Sheets URL.
+## 2. Edit the watchlist
 
-Open **Watchlist** and edit the sample rows. Keep the original tabs, IDs, header row and column order. **History** holds observations. **Alerts** filters History for `price_drop` and includes previews.
+Open **Watchlist** and edit the sample rows. Preserve the tab IDs, names, header row and column order. **History** holds observations. **Alerts** filters History for `price_drop` and includes previews.
 
 | Enabled | Label | Product URL | Drop threshold |
 | --- | --- | --- | --- |
@@ -32,18 +36,26 @@ Open **Watchlist** and edit the sample rows. Keep the original tabs, IDs, header
 
 Use the full product URL with a ten-character ASIN. Enter `10%` or `0.10`. A blank threshold defaults to 10%. A bare numeric value of `10` is invalid. The first enabled valid row for each market and ASIN wins. See module 2's `skipped` array for duplicate rows, bad URLs or invalid thresholds. Disable unwanted rows before testing.
 
-## 3. Capture a baseline
+## 3. Import the monitor and capture a baseline
 
-1. Import [Monitor in preview](../examples/workflows/amazon-monitor-preview.blueprint.json) into another empty scenario. If you use a different app ID, [generate matching files](../examples/workflows/README.md) first.
-2. In **8 · Sheet ID** replace `YOUR_SPREADSHEET_ID` with the ID alone. Leave `emailMode` at `PREVIEW`. Use the same Google connection in **1** and **6**, and the same Crawl API key connection in **13** and **4**. Numbers refer to module IDs in these JSON files.
-3. Click **Run once**. Check `activeCount` in **2**, inspect the returned product and price in **5**, then check **History**. The first valid offer normally has `Status = ok`, `Decision = baseline` and an empty Previous cell. An empty Alerts tab is expected.
-4. Run again when you want a new observation. The monitor compares the latest valid quote by timestamp for the **same marketplace, ASIN, currency, requested country and seller ID**. It excludes failed observations and conflicting latest quotes. A different seller without comparable history starts a new offer.
+1. Download [amazon-monitor-gmail.blueprint.json](../examples/workflows/amazon-monitor-gmail.blueprint.json) with **Download raw file** and select **… → Import blueprint** on the empty canvas. If your app ID differs from `nstdata-crawl`, [generate a matching copy](../examples/workflows/README.md) first.
+2. Configure the modules below. Numbers are the module IDs in the blueprint.
+
+| Module | Setting |
+| --- | --- |
+| 8 · Settings | Replace `YOUR_SPREADSHEET_ID` with the ID alone. Keep `emailMode = PREVIEW` and `recipient = alerts@example.invalid`. |
+| 1 and 6 · Google Sheets | Use the same Google connection with read and write access to the workbook. |
+| 13 and 4 · Nstdata Crawl | Select the same API key connection for submission and result retrieval. |
+| 7 · Gmail | Select your Gmail connection. Leave the filter in place. |
+
+3. Save, click **Run once** and check `activeCount` in **2**. Inspect the product and price in **5**, then open **History**. The first valid offer normally has `Status = ok`, `Decision = baseline` and an empty Previous cell. An empty Alerts tab is expected.
+4. Run again for another observation. The monitor compares the latest valid quote by time for the **same marketplace, ASIN, currency, requested country and seller ID**. It excludes failed observations and conflicting latest quotes. A seller without comparable history starts a new offer.
 
 ## 4. Check the drop calculation
 
 This [synthetic result](../examples/results/price-drop.json) uses invented prices. A previous price of ¥720 and a current price of ¥648 produce a drop of `(720 − 648) / 720 = 10%`. At a 10% threshold, History shows `Change = −10%`, `Decision = price_drop` and `Delivery mode = PREVIEW`. A change from ¥720 to ¥649 falls short. A repeat observation at ¥648 after ¥648 produces no alert.
 
-To reproduce the boundary case offline, run `node --test tests/examples.test.mjs` from the repository root with Node.js 24+. This executes the exported preview logic against a local HTML fixture without contacting Amazon, Google or Make.
+To reproduce the boundary case offline, run `node --test tests/examples.test.mjs` from the repository root with Node.js 24+. This executes the exported monitor in preview mode against a local HTML fixture without contacting Amazon, Google or Make.
 
 | Status or decision | How to interpret it |
 | --- | --- |
@@ -55,8 +67,8 @@ To reproduce the boundary case offline, run `node --test tests/examples.test.mjs
 
 The monitor checks the displayed product price. Shipping, taxes, coupons, account-specific discounts and the final checkout total can differ. Storefront layouts can change. Check **Price source**, **Quoted price**, **Seller ID**, **Price check** and **Compared UTC** before scheduling.
 
-## 5. Optional Gmail delivery
+## 5. Enable Gmail only when ready
 
-Import the [Gmail variant](../examples/workflows/amazon-monitor-gmail.blueprint.json) separately and reuse the sheet ID and connections. Connect Gmail in **7**. The default recipient is `alerts@example.invalid`. Check the preview in **History** or **Alerts** first. Email text is in Chinese.
+Keep the same scenario in `PREVIEW` to inspect Chinese email text in **History** or **Alerts** without sending. To enable actual delivery, set **8 → recipient** to an authorized address and switch **8 → emailMode** to `LIVE`.
 
-Only when you intend to send real messages, set an authorized recipient and change **8 → emailMode** to `LIVE`. Gmail requires `LIVE`, `dispatch = SEND` and `decision = price_drop` together. A History row is appended before the Gmail step. `SEND` records routing intent. Check the Gmail step's execution to confirm delivery to Gmail. Keep only one monitor scheduled against a workbook to avoid duplicate observations.
+Gmail requires `LIVE`, `dispatch = SEND` and `decision = price_drop` together. History is written first. A `SEND` entry records the routing decision. Check module **7** for the actual Gmail result. Return to `PREVIEW` to stop delivery while continuing to record prices.

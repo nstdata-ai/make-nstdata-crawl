@@ -1,10 +1,10 @@
 # 从一个 URL 到 Make 工作流输出
 
-[English](install.en.md) · [项目首页](../README.zh-CN.md) · [蓝图库](../examples/workflows/README.zh-CN.md)
+[English](install.en.md) · [项目首页](../README.zh-CN.md) · [亚马逊工作流](../examples/workflows/README.zh-CN.md)
 
 <img src="../assets/nstdata.png" alt="Nstdata" width="86" align="right">
 
-**准备条件**　当前 Make 组织已安装私有 App，Nstdata 工作区有 Crawl 权限。新建一个空白场景并保持调度关闭。如果在模块选择器里搜不到，请确认组织，或按[开发指南](development.zh-CN.md)部署私有副本。GitHub 下载包里包含源码与示例。
+**准备条件**　当前 Make 组织已安装私有 App，Nstdata 工作区有 Crawl 权限。新建一个空白场景并保持调度关闭。如果在模块选择器里搜不到，请确认组织，或按[开发指南](development.zh-CN.md)部署私有副本。GitHub 下载包包含源码和亚马逊竞品监控工作流。
 
 ## 1. 创建连接
 
@@ -19,7 +19,7 @@
 
 ## 2. 抓取单页
 
-导入[网页转 Markdown](../examples/workflows/page-markdown.blueprint.json)，或按下表填写。
+在画布添加 **Scrape a page**，按下表填写。单页和整站抓取均可直接添加模块完成，无需导入模板。
 
 | 画布字段 | 示例设置 |
 | --- | --- |
@@ -51,12 +51,12 @@ flowchart LR
 ```
 
 1. **Start URL** 填 `https://docs.nstdata.io/docs/crawl/overview`，**Maximum pages** 填 3，**Maximum depth** 填 1。关闭 **Only main content** 以保留导航链接。3 是上限，实际可能少于 3 页。
-2. 将 **Crawl ID** 传给 **Get crawl status**。仅在状态为 `completed` 时继续。若示例中的过滤器停止了流程，请保留原编号稍后续查。流程图展示判断过程，导入的示例不会自动安排下轮任务。
+2. 将 **Crawl ID** 传给 **Get crawl status**。仅在状态为 `completed` 时继续。在读取页面之前添加过滤器。如果任务尚未完成，保留原任务编号，稍后续查。
 3. API Key 版把 **List crawled pages → Limit** 设为 3，限制本次输出的结果包总数。OAuth 版把 **Get a batch of pages (OAuth) → Page limit** 设为 2。若还有第 3 页，用同一任务编号，把 **Next cursor** 传给下次的 **After cursor**，无游标时结束。
 4. 检查每页的 `success` 与实际网址。整站任务完成时，个别页面仍可能失败。处理完本批全部数据后再保存游标。
 
 ## 4. 导入与分享场景
 
-按[蓝图导入说明](../examples/workflows/README.zh-CN.md)操作。导出文件可能包含网址、映射值和业务数据。分享前移除私有信息，并在目标组织重新选择连接。
+使用亚马逊竞品监控时，请按[蓝图导入说明](../examples/workflows/README.zh-CN.md)操作。导出文件可能包含网址、映射值和业务数据。分享前移除私有信息，并在目标组织重新选择连接。
 
 [Make 蓝图帮助](https://help.make.com/blueprints) · [REST 工作流](https://docs.nstdata.io/docs/crawl/workflow) · [远程 MCP](https://docs.nstdata.io/docs/mcp-server/remote)

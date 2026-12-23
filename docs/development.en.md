@@ -18,10 +18,10 @@ npm test
 npm run upload
 ```
 
-With no flags, `npm run upload` only checks a local plan. No Make account or Nstdata credentials are needed for these checks. The test suite uses fixtures and a local loopback server. It checks the generated JSON, applicable editor schemas, TypeScript, connection behavior, module mappings and workflow examples. A private scenario run is still needed to check the target organization.
+With no flags, `npm run upload` only checks a local plan. No Make account or Nstdata credentials are needed for these checks. The test suite uses fixtures and a local loopback server. It checks the generated JSON, applicable editor schemas, TypeScript, connection behavior, module mappings and the Amazon workflow. A private scenario run is still needed to check the target organization.
 
 - Edit [src](../src) and regenerate [app](../app) and [oauth](../oauth) with `npm run build`. Editing generated JSON alone will fail the consistency check.
-- Edit [monitor](../monitor) or the [blueprint generator](../scripts/blueprints.mjs) and run `npm run examples`. Use `npm run examples -- --app-id my-crawl-v1` for a local copy with your technical app ID.
+- Edit [monitor](../monitor) or the [blueprint generator](../scripts/blueprints.mjs) and run `npm run examples` to regenerate the monitor and its [Google Sheets request body](google-sheets-request.json). Use `npm run examples -- --app-id my-crawl-v1` for a local copy with your technical app ID.
 - [USAGE.md](../USAGE.md) supplies the English in-app help. The [original icon](../assets/nstdata.png) is shared with the Dify integration. The [512 px PNG](../assets/make-icon.png) is sized for [Make's logo requirements](https://developers.make.com/custom-apps-documentation/create-your-first-app/app-logo).
 
 ## Prepare OAuth
@@ -61,4 +61,4 @@ Only run `npm run upload -- --create` to create remote resources. The script che
 
 ## Check the installation
 
-Run the [single-page and website examples](../examples/workflows/README.md) with each connection. Reuse the original task IDs, test stored content, and check a later OAuth request after token expiry without reconnecting. Keep schedules off during testing. For the [monitor](amazon.en.md), start with a fresh sheet and the preview scenario. Avoid recording credentials or private response bodies in test reports.
+Test both connections by adding the [page and site modules](install.en.md) directly to the canvas. Reuse the original task IDs, test stored content, and check a later OAuth request after token expiry without reconnecting. Keep schedules off during testing. For the [monitor](amazon.en.md), use a fresh sheet and keep the same scenario in `PREVIEW` mode. Avoid recording credentials or private response bodies in test reports.

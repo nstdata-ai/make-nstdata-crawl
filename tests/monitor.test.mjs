@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {watch} from '../monitor/watch.mjs';
 import {parse} from '../monitor/parse.mjs';
-import {pack,historyPayload,monitor,qa,bootstrap,examples,columns} from '../monitor/build.mjs';
+import {pack,historyPayload,monitor,sheetRequest,examples,columns} from '../monitor/build.mjs';
 
 const asin='B00O869KJE',market='amazon.co.jp',url=examples[1][2];
 const amount=(s,cls='apex-pricetopay-value')=>'<span class="a-price '+cls+'"><span class="a-offscreen">'+s+'</span></span>';
@@ -62,7 +62,7 @@ test('mail is opt-in only and text is escaped for Gmail and Sheets',()=>{
 });
 test('imported scripts run with Google response shapes and typed history, mismatches fail closed',()=>{
  const live=monitor();const run=(id,input)=>new Function('input',live.flow.find(m=>m.id===id).mapper.codeEditorJavascript)(input);
- const spec=JSON.parse(bootstrap.flow[0].mapper.body);
+ const spec=sheetRequest();
  const headers=spec.sheets.map(s=>s.data[0].rowData[0].values.map(c=>c.userEnteredValue.stringValue));
  const block=(sheetId,startColumnIndex,range,values)=>({dataFilters:[{gridRange:{sheetId,startColumnIndex}}],valueRange:{range,values}});
  const rows=[block(2,24,'History!Y1:AB',[headers[1].slice(24),['AN1VRQENFRJN5','JP','matched']]),
@@ -76,28 +76,11 @@ test('imported scripts run with Google response shapes and typed history, mismat
  assert.equal(result.proof,'matched');
  assert.equal(live.flow.at(-1).filter.conditions[0].length,3);
  assert.equal(live.flow[0].mapper.variables[1].value,'PREVIEW');
- assert.equal(monitor(false).flow.some(m=>m.module.includes('google-email')),false);
- for(const bp of [live,qa,bootstrap]){
-  assert.equal(JSON.stringify(bp).includes('__IMTCONN__'),false);
-  for(const m of bp.flow.filter(m=>m.module==='google-sheets:makeAPICall')){
-   assert.match(m.mapper.url,/^\/spreadsheets(?:\/|$)/);
-  }
-  for(const mod of bp.flow)if(mod.module==='code:ExecuteCode')assert.ok(!mod.mapper.codeEditorJavascript.includes('{{'));
+ assert.equal(JSON.stringify(live).includes('__IMTCONN__'),false);
+ for(const m of live.flow.filter(m=>m.module==='google-sheets:makeAPICall')){
+  assert.match(m.mapper.url,/^\/spreadsheets\//);
  }
-});
-test('QA-only proof uses separate sheet, authentic price row, no delivery and a preview check',async()=>{
- const {diagnostic}=await import('../monitor/verification.mjs');
- const q=diagnostic();const code=q.flow.find(m=>m.id===5).mapper.codeEditorJavascript;
- assert.equal(code.includes('{{'),false);
- assert.equal(q.flow.some(m=>m.module.includes('google-email')),false);
- const v=new Function('input',code)(mock('¥648',{prior:{JPY:648},emailMode:'PREVIEW'}));
- assert.equal(v.dispatch,'SKIP');assert.equal(v.simulation.dispatch,'PREVIEW');
- assert.match(v.simulation.subject,/SIMULATION.*20\.00%/);
- const append=s=>JSON.parse(s).requests[0].appendCells;
- assert.equal(append(v.writeBody).sheetId,2);assert.equal(append(v.testBody).sheetId,4);
- assert.equal(append(v.writeBody).rows[0].values[5].userEnteredValue.numberValue,648);
- assert.equal(append(v.testBody).rows[0].values[5].userEnteredValue.numberValue,810);
- assert.equal(append(v.testBody).rows[0].values[9].userEnteredValue.stringValue,'SKIP');
+ for(const mod of live.flow)if(mod.module==='code:ExecuteCode')assert.ok(!mod.mapper.codeEditorJavascript.includes('{{'));
 });
 function box(seller='AN1VRQENFRJN5',price='648.0',display='¥648',currency='JPY'){
  const entries=[['merchantID',seller],['ASIN',asin],...[['amount',price],['currencyCode',currency],['displayString',display]].map(([k,v])=>['items[0.base][customerVisiblePrice]['+k+']',v])];
@@ -137,30 +120,21 @@ test('incomplete scrape cannot be mistaken for an offer and Japanese robot produ
  assert.equal(offer({scrapeStatus:'processing'}).status,'task_incomplete');
  assert.equal(offer({title:'Amazon Japan: ロボット掃除機'}).status,'ok');
 });
-test('one-time upgrade only appends four columns and never rewrites old rows',async()=>{
- const {upgrade}=await import('../monitor/upgrade.mjs');
- const q=upgrade(),run=new Function('input',q.flow[2].mapper.codeEditorJavascript);
- const meta=JSON.parse(bootstrap.flow[0].mapper.body);assert.throws(()=>run({meta}),/24-column/);
- meta.sheets[1].properties.gridProperties.columnCount=24;
- const req=JSON.parse(run({meta}).body).requests;
- assert.equal(req[0].appendDimension.length,4);assert.equal(req[1].updateCells.start.columnIndex,24);
- assert.equal(req[1].updateCells.rows.length,1);assert.equal(req[1].updateCells.rows[0].values.length,4);
-});
-test('new localized preview path compares both JP samples with controlled same-seller prices, then skips repeats',()=>{
+test('monitor in preview mode compares both JP samples with controlled same-seller prices, then skips repeats',()=>{
  for(const [actual,before] of [[648,810],[2028,2535]]) {
   const selected=actual===2028?'B00MNV8E0C':asin, canonical=examples.find(r=>r[2].endsWith(selected))[2];
   const raw='¥'+actual.toLocaleString('en-US');
   const source=(html(raw)+box(undefined,actual+'.0',raw)).replaceAll(asin,selected);
   const sample=mock(raw,{html:source,asin:selected,url:canonical,canonical,country:'JP',expected:'JPY',emailMode:'PREVIEW'});
-  const run=prior=>new Function('input',monitor(false).flow.find(m=>m.id===5).mapper.codeEditorJavascript)({...sample,prior:{'JPY@JP@AN1VRQENFRJN5':{price:prior,time:'2024-02-10T02:00:00Z'}}});
+  const run=prior=>new Function('input',monitor().flow.find(m=>m.id===5).mapper.codeEditorJavascript)({...sample,prior:{'JPY@JP@AN1VRQENFRJN5':{price:prior,time:'2024-02-10T02:00:00Z'}}});
   const drop=run(before);assert.equal(drop.proof,'matched');assert.equal(drop.dispatch,'PREVIEW');assert.equal(drop.change,-.2);
   assert.match(drop.preview,/AN1VRQENFRJN5/);assert.match(drop.preview,/2024-02-10/);assert.equal(run(actual).dispatch,'SKIP');
  }
 });
-test('the preview flow has no recipient input and only reads needed history columns',()=>{
- const flow=monitor(false).flow;
+test('the monitor passes the configured email settings and only reads needed history columns',()=>{
+ const flow=monitor().flow;
  const params=flow.find(m=>m.id===5).mapper.input;
- assert.equal(params.find(p=>p.name==='emailMode').value,'PREVIEW');assert.equal(params.some(p=>p.name==='recipient'),false);
+ assert.equal(params.find(p=>p.name==='emailMode').value,'{{8.emailMode}}');assert.equal(params.find(p=>p.name==='recipient').value,'{{8.recipient}}');
  assert.equal(flow.filter(m=>m.module==='google-sheets:makeAPICall').length,2);
  const bounds=JSON.parse(flow[1].mapper.body).dataFilters.map(({gridRange:r})=>[r.sheetId,r.startColumnIndex,r.endColumnIndex]);
  assert.deepEqual(bounds,[[1,0,4],[2,0,9],[2,24,28]]);

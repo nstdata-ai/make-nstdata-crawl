@@ -18,10 +18,10 @@ npm test
 npm run upload
 ```
 
-不带参数的 `npm run upload` 只在本地检查部署计划。以上检查无需提供 Make 账号或 Nstdata 凭据。测试使用模拟数据和本地回环服务，检查生成文件、适用的编辑器规则、TypeScript、连接逻辑、模块映射和示例工作流。目标组织里的实际运行效果仍需通过私有场景验证。
+不带参数的 `npm run upload` 只在本地检查部署计划。以上检查无需提供 Make 账号或 Nstdata 凭据。测试使用模拟数据和本地回环服务，检查生成文件、适用的编辑器规则、TypeScript、连接逻辑、模块映射和亚马逊竞品监控工作流。目标组织里的实际运行效果仍需通过私有场景验证。
 
 - 修改 [src](../src) 后运行 `npm run build`，生成 [app](../app) 与 [oauth](../oauth)。只改生成的 JSON 会导致一致性检查失败。
-- 修改 [monitor](../monitor) 或[工作流生成脚本](../scripts/blueprints.mjs)后执行 `npm run examples`。若要匹配不同的技术标识，执行 `npm run examples -- --app-id my-crawl-v1`，把示例 ID 换成实际值。
+- 修改 [monitor](../monitor) 或[工作流生成脚本](../scripts/blueprints.mjs)后执行 `npm run examples`，重新生成完整版蓝图和 [Google Sheets 建表请求正文](google-sheets-request.json)。若要匹配不同的技术标识，执行 `npm run examples -- --app-id my-crawl-v1`，把示例 ID 换成实际值。
 - [USAGE.md](../USAGE.md) 用作应用内英文帮助。[原始图标](../assets/nstdata.png)沿用 Dify 集成的 PNG。[512 像素版](../assets/make-icon.png)按 [Make 图标要求](https://developers.make.com/custom-apps-documentation/create-your-first-app/app-logo)调整尺寸。
 
 ## 准备 OAuth
@@ -61,4 +61,4 @@ npm run upload
 
 ## 验证安装效果
 
-用两种连接分别运行[单页和整站示例](../examples/workflows/README.zh-CN.md)。复用原任务编号，检查正文读取，并在访问令牌过期后用原 OAuth 连接再次运行，检查是否自动续期。测试期间保持定时运行关闭。[竞品监控](amazon.zh-CN.md)先用独立测试表和预览版。测试报告中不要记录凭据或私有响应正文。
+在画布中添加[单页和整站模块](install.zh-CN.md)，分别验证两种连接。复用原任务编号，检查正文读取，并在访问令牌过期后用原 OAuth 连接再次运行，检查是否自动续期。测试期间保持定时运行关闭。[竞品监控](amazon.zh-CN.md)先在当前场景中使用独立测试表，并保持 `PREVIEW` 模式。测试报告中不要记录凭据或私有响应正文。

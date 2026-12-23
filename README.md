@@ -7,10 +7,10 @@
 <p align="center">Turn a URL into Markdown, crawl a site page by page, or track changes in product prices.</p>
 
 <p align="center">
-  <b>English</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="docs/install.en.md">Quick start</a> · <a href="examples/workflows/README.md">9 blueprints</a> · <a href="docs/amazon.en.md">Price monitoring</a>
+  <b>English</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="docs/install.en.md">Quick start</a> · <a href="examples/workflows/README.md">Amazon workflow</a> · <a href="docs/amazon.en.md">Price monitoring</a>
 </p>
 
-> **Availability** · The Make app is in private testing. This repository contains the source and examples. You need access to a Make organization with the custom app installed, or you can [build a private copy](docs/development.en.md). A blueprint imports a scenario and does not install the app.
+> **Availability** · The Make app is in private testing. This repository contains the app source and one Amazon monitoring blueprint. You need access to a Make organization with the custom app installed, or you can [build a private copy](docs/development.en.md). A blueprint imports a scenario and does not install the app.
 
 ## Get Markdown from a page
 
@@ -21,15 +21,13 @@
 
 [Walk through the setup](docs/install.en.md) · [Download the source ZIP](https://github.com/nstdata-ai/make-nstdata-crawl/archive/refs/heads/main.zip) · [See sample output](examples/results/page.json)
 
-## Pick a workflow
+## Amazon competitor price monitor
 
-| Goal | Start with | What to inspect |
-| --- | --- | --- |
-| Read an article | [Page to Markdown](examples/workflows/page-markdown.blueprint.json) | One bundle with the page content |
-| Process a slow page | [Async page with OAuth](examples/workflows/page-oauth.blueprint.json) | A task ID you can check again |
-| Index a help center | [Website to bundles](examples/workflows/website-pages.blueprint.json) or [OAuth batches](examples/workflows/website-oauth.blueprint.json) | Individual pages or an array with a continuation cursor |
-| Check a product | [Product snapshot](examples/workflows/amazon-snapshot.blueprint.json) | Returned product ID, title and displayed price text |
-| Monitor competitors | [Sheets and Gmail tutorial](docs/amazon.en.md) | Price history, comparable offers and a preview before delivery |
+[Download the Make blueprint](examples/workflows/amazon-monitor-gmail.blueprint.json) · [Set up Google Sheets and Gmail](docs/amazon.en.md)
+
+Add Amazon product URLs to **Watchlist**. The monitor fetches each enabled product with the API key modules, checks the seller and price, then appends observations to **History**. It compares offers for the same marketplace, ASIN, seller, currency and requested country. **Alerts** shows qualifying drops.
+
+The default threshold is 10%. A verified change from ¥720 to ¥648 qualifies. The first valid price sets a baseline. Gmail stays in `PREVIEW` until you configure a recipient and enable `LIVE` in the same scenario. The [setup guide](docs/amazon.en.md) includes the one-time spreadsheet request.
 
 ## Choose your connection
 
@@ -47,7 +45,7 @@ The REST Search module emits one bundle per page. The OAuth batch action returns
 
 ## Before configuring a schedule
 
-A new scrape or crawl can consume Nstdata credits. Keep the task ID and check the original job when a run times out. Review the page title and body before saving a result. A completed request can return a verification page. The [monitor example](docs/amazon.en.md) starts in preview mode.
+A new scrape or crawl can consume Nstdata credits. Keep the task ID and check the original job when a run times out. Review the page title and body before saving a result. A completed request can return a verification page. The [Amazon monitor](docs/amazon.en.md) starts in preview mode.
 
 ## Project
 

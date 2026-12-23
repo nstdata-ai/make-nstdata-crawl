@@ -1,30 +1,22 @@
-# Import a Make blueprint
+# Amazon competitor price monitor
 
-[简体中文](README.zh-CN.md) · [Quick start](../../docs/install.en.md) · [Amazon monitor](../../docs/amazon.en.md)
+[简体中文](README.zh-CN.md) · [Setup tutorial](../../docs/amazon.en.md) · [App overview](../../README.md)
 
-1. Confirm that your Make organization can use version 1 of the custom app. The spreadsheet initializer works independently. See the [private setup guide](../../docs/development.en.md) if needed.
-2. Choose a file below and use **Download raw file** on GitHub. If you downloaded the source archive, extract it first.
-3. Create an **empty scenario**. Open **… → Import blueprint**, choose one `.blueprint.json` file and save. Importing into an existing scenario can replace unsaved work. [Make import guide](https://help.make.com/blueprints)
-4. Select your own connections on every external module. Check URLs, task budgets, spreadsheet ID and delivery settings. Keep scheduling off and use **Run once**. A new request can consume credits.
+**[Get the full Make blueprint](amazon-monitor-gmail.blueprint.json)**
 
-| Blueprint | Requires | Result |
-| --- | --- | --- |
-| [page-markdown](page-markdown.blueprint.json) | API key | Fetch Markdown in one step |
-| [page-oauth](page-oauth.blueprint.json) | OAuth 2.0 | Start a page task and check the same ID |
-| [website-pages](website-pages.blueprint.json) | API key | Crawl up to three pages and list individual bundles |
-| [website-oauth](website-oauth.blueprint.json) | OAuth 2.0 | Crawl up to three pages and return the first batch of up to two |
-| [amazon-snapshot](amazon-snapshot.blueprint.json) | API key | Inspect a single listing and its displayed price text |
-| [amazon-batch](amazon-batch.blueprint.json) | API key + Make Code | Check two listings and simulate a drop without writing history |
-| [amazon-create-sheet](amazon-create-sheet.blueprint.json) | Google Sheets | Create a new workbook on every run |
-| [amazon-monitor-preview](amazon-monitor-preview.blueprint.json) | API key + Make Code + Google Sheets | Append price observations and preview alerts without Gmail |
-| [amazon-monitor-gmail](amazon-monitor-gmail.blueprint.json) | API key + Make Code + Google Sheets + Gmail | Append observations with optional delivery, initially disabled |
+This scenario reads a Google Sheets watchlist, checks Amazon listings in batches, compares each valid offer with its last comparable price and records the result. The same scenario handles both alert previews and live Gmail delivery.
 
-### If the modules are unavailable
+1. Check that your organization has version 1 of Nstdata Crawl, Make Code, Google Sheets and Gmail. The monitor uses the **API key** connection. See [private setup](../../docs/development.en.md) if the app is missing.
+2. Follow the [one-time spreadsheet setup](../../docs/amazon.en.md) if you do not have a compatible workbook. Only the file ending in `.blueprint.json` goes into Make's importer.
+3. Open the blueprint above and click **Download raw file**. In an empty Make scenario, choose **… → Import blueprint** and select the downloaded file. Save the scenario with scheduling off. [Make import guide](https://help.make.com/blueprints)
+4. Fill in the spreadsheet ID at module **8** and select your own connections. Leave `emailMode = PREVIEW` and click **Run once**. Inspect **History** and **Alerts** in Sheets before enabling any live delivery. A run may consume credits.
 
-The examples use the technical app ID `nstdata-crawl`. When your private installation uses a different ID, run this from the source root with Node.js 24+, replacing `my-crawl-v1` with that ID. Omit the `app#` prefix and the version path.
+## If your private app has a different ID
+
+The blueprint targets `nstdata-crawl`. To change the technical ID, run the following command from the repository root with Node.js 24, replacing `my-crawl-v1` with your app ID. Omit the `app#` prefix and version path.
 
 ```sh
 npm run examples -- --app-id my-crawl-v1
 ```
 
-Import the copy from `local-blueprints/`. This command only changes module references in local files. Keep the module names and version identical to the source. The examples contain no saved connection IDs. Use the [monitor walkthrough](../../docs/amazon.en.md) before running a Sheets scenario.
+Import `local-blueprints/amazon-monitor-gmail.blueprint.json`. This creates a local copy of the same scenario with updated module references. The module names and version must match the app source.

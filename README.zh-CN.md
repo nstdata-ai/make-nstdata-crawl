@@ -7,7 +7,7 @@
 <p align="center">在 Make 中把网页转成 Markdown，按页读取网站内容，或用 Google Sheets 跟踪竞品价格。</p>
 
 <p align="center">
-  <a href="README.md">English</a> · <b>简体中文</b> · <a href="docs/install.zh-CN.md">快速开始</a> · <a href="examples/workflows/README.zh-CN.md">9 个工作流</a> · <a href="docs/amazon.zh-CN.md">竞品监控教程</a>
+  <a href="README.md">English</a> · <b>简体中文</b> · <a href="docs/install.zh-CN.md">快速开始</a> · <a href="examples/workflows/README.zh-CN.md">亚马逊工作流</a> · <a href="docs/amazon.zh-CN.md">竞品监控教程</a>
 </p>
 
 > **当前可用范围** · Make App 处于私有测试阶段，尚未在 Make 集成市场上架。请在已安装该应用的组织中使用，或按[开发指南](docs/development.zh-CN.md)部署私有副本。导入工作流蓝图只会创建场景，应用需要单独安装。
@@ -21,15 +21,13 @@
 
 [分步配置教程](docs/install.zh-CN.md) · [下载仓库 ZIP](https://github.com/nstdata-ai/make-nstdata-crawl/archive/refs/heads/main.zip) · [查看输出示例](examples/results/page.json)
 
-## 按任务选择工作流
+## 亚马逊竞品价格监控
 
-| 目标 | 从哪里开始 | 重点检查 |
-| --- | --- | --- |
-| 提取文章正文 | [网页转 Markdown](examples/workflows/page-markdown.blueprint.json) | 一个结果包中的正文 |
-| 处理耗时较长的页面 | [OAuth 异步单页](examples/workflows/page-oauth.blueprint.json) | 保留任务编号，后续查询同一任务 |
-| 整理帮助中心 | [逐页输出](examples/workflows/website-pages.blueprint.json) 或 [OAuth 分批读取](examples/workflows/website-oauth.blueprint.json) | 每页一个结果包，或带游标的页面数组 |
-| 查看单件商品 | [商品快照](examples/workflows/amazon-snapshot.blueprint.json) | 实际商品编号、标题、页面标价 |
-| 监控竞品降价 | [Sheets 与 Gmail 教程](docs/amazon.zh-CN.md) | 历史价格、可比报价和邮件预览 |
+[下载完整版 Make 工作流](examples/workflows/amazon-monitor-gmail.blueprint.json) · [配置 Google Sheets 和 Gmail](docs/amazon.zh-CN.md)
+
+在 **Watchlist** 填入商品链接。工作流用 API Key 模块批量抓取已启用的商品，核对卖家和报价后写入 **History**。只有站点、ASIN、卖家、币种和请求国家都一致才会比较价格。达到降价阈值时，可在 **Alerts** 查看提醒。
+
+第一笔有效报价用于建立基准。默认降价阈值为 10%，例如从 ¥720 降至 ¥648 就会触发提醒。邮件默认使用 `PREVIEW` 模式，在同一场景中配置收件人并启用 `LIVE` 后才会发送。[配置教程](docs/amazon.zh-CN.md)包含首次建表步骤。
 
 ## 两种连接怎么选
 
@@ -47,7 +45,7 @@ REST 列表模块会逐页输出结果包。OAuth 批量模块一次输出一个
 
 ## 启用定时运行前
 
-每次新建抓取任务都可能消耗 Nstdata 额度。遇到超时，先用原任务编号查进度。保存前核对标题与正文，避免把验证页面当作有效数据。[竞品监控示例](docs/amazon.zh-CN.md)默认只预览邮件。
+每次新建抓取任务都可能消耗 Nstdata 额度。遇到超时，先用原任务编号查进度。保存前核对标题与正文，避免把验证页面当作有效数据。[亚马逊竞品监控](docs/amazon.zh-CN.md)默认只预览邮件。
 
 ## 项目信息
 
