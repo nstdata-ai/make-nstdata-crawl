@@ -1,0 +1,6 @@
+{
+  "name": "readContentOAuth",
+  "label": "Read stored content (OAuth)",
+  "description": "Reads a Markdown or HTML chunk. Map the next offset to continue.",
+  "typeId": 4
+}

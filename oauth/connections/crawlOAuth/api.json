@@ -1,0 +1,161 @@
+{
+  "authorize": {
+    "url": "https://mcp.nstdata.io/auth",
+    "temp": {
+      "verifier": "{{uuid}}.{{uuid}}"
+    },
+    "qs": {
+      "client_id": "REPLACE_WITH_PUBLIC_CLIENT_ID",
+      "redirect_uri": "{{oauth.makeRedirectUri}}",
+      "resource": "https://mcp.nstdata.io/crawl",
+      "response_type": "code",
+      "scope": "crawl:use offline_access",
+      "prompt": "consent",
+      "code_challenge_method": "S256",
+      "code_challenge": "{{replace(replace(replace(sha256(temp.verifier, 'base64'), '/[+]/g', '-'), '/[/]/g', '_'), '/=+$/', emptystring)}}"
+    },
+    "response": {
+      "temp": {
+        "code": "{{query.code}}"
+      }
+    },
+    "log": {
+      "sanitize": [
+        "request.headers.authorization",
+        "request.headers.Authorization",
+        "request.headers.x-api-key",
+        "request.url",
+        "request.qs",
+        "request.body",
+        "response.body",
+        "response.headers.set-cookie"
+      ]
+    }
+  },
+  "token": {
+    "url": "https://mcp.nstdata.io/token",
+    "method": "POST",
+    "type": "urlencoded",
+    "followRedirects": false,
+    "followAllRedirects": false,
+    "log": {
+      "sanitize": [
+        "request.headers.authorization",
+        "request.headers.Authorization",
+        "request.headers.x-api-key",
+        "request.url",
+        "request.qs",
+        "request.body",
+        "response.body",
+        "response.headers.set-cookie"
+      ]
+    },
+    "body": {
+      "client_id": "REPLACE_WITH_PUBLIC_CLIENT_ID",
+      "resource": "https://mcp.nstdata.io/crawl",
+      "grant_type": "authorization_code",
+      "code": "{{temp.code}}",
+      "code_verifier": "{{temp.verifier}}",
+      "redirect_uri": "{{oauth.makeRedirectUri}}"
+    },
+    "response": {
+      "type": "json",
+      "valid": {
+        "condition": "{{statusCode === 200 && body.access_token && body.expires_in > 0 && body.refresh_token}}",
+        "message": "Could not authorize Crawl (HTTP {{statusCode}}). Reconnect your Nstdata account."
+      },
+      "data": {
+        "accessToken": "{{body.access_token}}",
+        "refreshToken": "{{body.refresh_token}}",
+        "expires": "{{addSeconds(now, body.expires_in)}}"
+      },
+      "error": {
+        "message": "Nstdata OAuth failed (HTTP {{statusCode}}). Reconnect the account."
+      }
+    }
+  },
+  "refresh": {
+    "url": "https://mcp.nstdata.io/token",
+    "method": "POST",
+    "type": "urlencoded",
+    "followRedirects": false,
+    "followAllRedirects": false,
+    "log": {
+      "sanitize": [
+        "request.headers.authorization",
+        "request.headers.Authorization",
+        "request.headers.x-api-key",
+        "request.url",
+        "request.qs",
+        "request.body",
+        "response.body",
+        "response.headers.set-cookie"
+      ]
+    },
+    "condition": "{{data.expires < addMinutes(now, 1)}}",
+    "body": {
+      "client_id": "REPLACE_WITH_PUBLIC_CLIENT_ID",
+      "resource": "https://mcp.nstdata.io/crawl",
+      "grant_type": "refresh_token",
+      "refresh_token": "{{data.refreshToken}}"
+    },
+    "response": {
+      "type": "json",
+      "valid": {
+        "condition": "{{statusCode === 200 && body.access_token && body.expires_in > 0 && (body.refresh_token || data.refreshToken)}}",
+        "message": "Could not authorize Crawl (HTTP {{statusCode}}). Reconnect your Nstdata account."
+      },
+      "data": {
+        "accessToken": "{{body.access_token}}",
+        "refreshToken": "{{ifempty(body.refresh_token, data.refreshToken)}}",
+        "expires": "{{addSeconds(now, body.expires_in)}}"
+      },
+      "error": {
+        "message": "Nstdata OAuth failed (HTTP {{statusCode}}). Reconnect the account."
+      }
+    }
+  },
+  "info": {
+    "url": "https://mcp.nstdata.io/crawl",
+    "method": "POST",
+    "type": "json",
+    "followRedirects": false,
+    "followAllRedirects": false,
+    "log": {
+      "sanitize": [
+        "request.headers.authorization",
+        "request.headers.Authorization",
+        "request.headers.x-api-key",
+        "request.url",
+        "request.qs",
+        "request.body",
+        "response.body",
+        "response.headers.set-cookie"
+      ]
+    },
+    "headers": {
+      "Authorization": "Bearer {{connection.accessToken}}",
+      "Accept": "application/json, text/event-stream",
+      "MCP-Protocol-Version": "2025-06-18"
+    },
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tools/list"
+    },
+    "response": {
+      "type": "text",
+      "metadata": {
+        "type": "text",
+        "value": "Nstdata Crawl OAuth"
+      },
+      "valid": {
+        "condition": "{{statusCode === 200 && contains(body, 'nstdata_crawl_scrape') && contains(body, 'nstdata_crawl_start')}}",
+        "message": "Cannot verify Crawl tools (HTTP {{statusCode}}). Check the OAuth grant and workspace."
+      },
+      "error": {
+        "message": "Could not verify Crawl access (HTTP {{statusCode}}). Check workspace access and reconnect."
+      }
+    }
+  }
+}

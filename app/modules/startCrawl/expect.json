@@ -1,0 +1,145 @@
+[
+  {
+    "name": "url",
+    "label": "Start URL",
+    "type": "url",
+    "required": true,
+    "help": "Start from one public URL. Linked pages can also use Crawl credits.",
+    "validate": {
+      "pattern": "^https?://[^/\\s@]+(?:[/?#][^\\s]*)?$"
+    }
+  },
+  {
+    "name": "maxPages",
+    "label": "Maximum pages",
+    "type": "uinteger",
+    "required": true,
+    "default": 10,
+    "validate": {
+      "min": 1
+    },
+    "help": "Caps how many pages Nstdata can crawl. More pages may use more credits."
+  },
+  {
+    "name": "maxDepth",
+    "label": "Maximum depth",
+    "type": "uinteger",
+    "required": true,
+    "default": 1,
+    "validate": {
+      "min": 1
+    },
+    "help": "Maximum number of link levels to follow from the start URL."
+  },
+  {
+    "name": "formats",
+    "label": "Output formats",
+    "type": "select",
+    "required": true,
+    "options": [
+      {
+        "value": "markdown",
+        "label": "Markdown"
+      },
+      {
+        "value": "html",
+        "label": "HTML"
+      },
+      {
+        "value": "links",
+        "label": "Links"
+      }
+    ],
+    "default": [
+      "markdown"
+    ],
+    "multiple": true
+  },
+  {
+    "name": "onlyMainContent",
+    "label": "Only main content",
+    "type": "boolean",
+    "required": true,
+    "default": false,
+    "help": "Leave off to keep navigation links for discovery.",
+    "advanced": true
+  },
+  {
+    "name": "jsRender",
+    "label": "JavaScript rendering",
+    "type": "collection",
+    "advanced": true,
+    "help": "Leave empty for normal requests. Configure a wait for a dynamic page.",
+    "spec": [
+      {
+        "name": "waitFor",
+        "label": "Wait (milliseconds)",
+        "type": "uinteger",
+        "validate": {
+          "min": 0
+        }
+      },
+      {
+        "name": "waitForSelector",
+        "label": "Wait for CSS selector",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "name": "targetSelector",
+    "label": "Content CSS selector",
+    "type": "text",
+    "advanced": true,
+    "help": "For example, article or main."
+  },
+  {
+    "name": "removeSelectors",
+    "label": "Remove CSS selectors",
+    "type": "array",
+    "advanced": true,
+    "spec": {
+      "type": "text"
+    }
+  },
+  {
+    "name": "timeout",
+    "label": "Page timeout (milliseconds)",
+    "type": "uinteger",
+    "advanced": true,
+    "validate": {
+      "min": 1,
+      "max": 60000
+    },
+    "help": "Crawl page timeout in milliseconds. For slow pages, use an asynchronous scrape."
+  },
+  {
+    "name": "includeUrls",
+    "label": "Include URL patterns",
+    "type": "array",
+    "advanced": true,
+    "spec": {
+      "type": "text"
+    },
+    "help": "Example: *example.org/docs/*"
+  },
+  {
+    "name": "excludeUrls",
+    "label": "Exclude URL patterns",
+    "type": "array",
+    "advanced": true,
+    "spec": {
+      "type": "text"
+    },
+    "help": "Example: *example.org/archive/*"
+  },
+  {
+    "name": "ignoreQuery",
+    "label": "Ignore query parameters",
+    "type": "boolean",
+    "required": true,
+    "default": false,
+    "help": "Treat URLs that differ only by query string as the same page.",
+    "advanced": true
+  }
+]

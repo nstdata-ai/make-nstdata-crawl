@@ -1,0 +1,27 @@
+[
+  {
+    "name": "text",
+    "label": "Text",
+    "type": "text"
+  },
+  {
+    "name": "format",
+    "label": "Format",
+    "type": "text"
+  },
+  {
+    "name": "offset",
+    "label": "Offset",
+    "type": "number"
+  },
+  {
+    "name": "total",
+    "label": "Total characters",
+    "type": "number"
+  },
+  {
+    "name": "nextOffset",
+    "label": "Next offset",
+    "type": "number"
+  }
+]

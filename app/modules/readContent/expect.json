@@ -1,0 +1,26 @@
+[
+  {
+    "name": "format",
+    "label": "Content type",
+    "type": "select",
+    "required": true,
+    "options": [
+      {
+        "value": "markdown",
+        "label": "Markdown"
+      },
+      {
+        "value": "html",
+        "label": "HTML"
+      }
+    ],
+    "default": "markdown"
+  },
+  {
+    "name": "reference",
+    "label": "Content reference",
+    "type": "text",
+    "required": true,
+    "help": "Map the corresponding Markdown reference or HTML reference from a completed page."
+  }
+]

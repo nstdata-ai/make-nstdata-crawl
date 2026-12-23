@@ -1,0 +1,110 @@
+[
+  {
+    "method": "POST",
+    "url": "/api/v1/crawl/scrape",
+    "type": "json",
+    "body": {
+      "url": "{{parameters.url}}",
+      "formats": "{{parameters.formats}}",
+      "onlyMainContent": "{{parameters.onlyMainContent}}",
+      "jsRender": "{{parameters.jsRender}}",
+      "targetSelector": "{{parameters.targetSelector}}",
+      "removeSelectors": "{{parameters.removeSelectors}}",
+      "timeout": "{{parameters.timeout}}"
+    },
+    "qs": {
+      "async": "{{if(parameters.mode === 'async', true, undefined)}}"
+    },
+    "response": {
+      "type": "json",
+      "valid": {
+        "condition": "{{statusCode >= 200 && statusCode < 300 && body.err === false && body.code === 200 && body.data !== undefined && body.data !== null && ((parameters.mode !== 'async' || body.data.id) && (body.data.status === 'completed' || body.data.id)) && body.data.status !== 'failed' && body.data.status !== 'expired' && body.data.status !== 'cancelled' && body.data.status !== 'canceled' && (body.data.status !== 'completed' || (body.data.success !== false && (parameters.mode === 'async' || (body.data.data !== undefined && body.data.data !== null))))}}",
+        "message": "Scrape failed or returned an invalid response (HTTP {{statusCode}}, API {{if(body.code === 200 || body.code === 400 || body.code === 401 || body.code === 403 || body.code === 404 || body.code === 408 || body.code === 409 || body.code === 422 || body.code === 429 || body.code === 500 || body.code === 502 || body.code === 503 || body.code === 504, body.code, 'unknown')}}, task {{if(body.data.status === 'failed' || body.data.status === 'expired' || body.data.status === 'canceled' || body.data.status === 'cancelled', body.data.status, 'unknown')}}). Check the existing task in the dashboard before resubmitting."
+      },
+      "temp": {
+        "state": "{{body.data.status}}",
+        "task": {
+          "id": "{{body.data.id}}",
+          "status": "{{ifempty(body.data.status, 'processing')}}",
+          "url": "{{parameters.url}}",
+          "data": "{{body.data.data}}"
+        },
+        "markdown": "{{body.data.data.markdown}}"
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "url": "/api/v1/crawl/storage/read",
+    "qs": {
+      "st": "{{temp.task.data.markdownRef}}"
+    },
+    "condition": "{{parameters.mode !== 'async' && parameters.resolveRefs && temp.task.status === 'completed' && temp.task.data.markdownRef && (temp.task.data.markdown === undefined || temp.task.data.markdown === null)}}",
+    "response": {
+      "type": "text",
+      "valid": {
+        "condition": "{{statusCode === 200}}",
+        "message": "Could not read stored content (HTTP {{statusCode}}). Query the task again and map its latest reference."
+      },
+      "temp": {
+        "markdown": "{{body}}"
+      },
+      "output": {
+        "taskId": "{{temp.task.id}}",
+        "status": "{{temp.task.status}}",
+        "url": "{{temp.task.url}}",
+        "title": "{{temp.task.data.metadata.title}}",
+        "markdown": "{{body}}",
+        "html": "{{temp.task.data.html}}",
+        "markdownRef": "{{temp.task.data.markdownRef}}",
+        "htmlRef": "{{temp.task.data.htmlRef}}",
+        "links": "{{temp.task.data.links}}",
+        "truncated": "{{temp.task.data.truncated}}",
+        "metadata": "{{temp.task.data.metadata}}"
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "url": "/api/v1/crawl/storage/read",
+    "qs": {
+      "st": "{{temp.task.data.htmlRef}}"
+    },
+    "condition": {
+      "condition": "{{parameters.mode !== 'async' && parameters.resolveRefs && temp.task.status === 'completed' && temp.task.data.htmlRef && (temp.task.data.html === undefined || temp.task.data.html === null)}}",
+      "default": {
+        "taskId": "{{temp.task.id}}",
+        "status": "{{temp.task.status}}",
+        "url": "{{temp.task.url}}",
+        "title": "{{temp.task.data.metadata.title}}",
+        "markdown": "{{temp.markdown}}",
+        "html": "{{temp.task.data.html}}",
+        "markdownRef": "{{temp.task.data.markdownRef}}",
+        "htmlRef": "{{temp.task.data.htmlRef}}",
+        "links": "{{temp.task.data.links}}",
+        "truncated": "{{temp.task.data.truncated}}",
+        "metadata": "{{temp.task.data.metadata}}"
+      }
+    },
+    "response": {
+      "type": "text",
+      "valid": {
+        "condition": "{{statusCode === 200}}",
+        "message": "Could not read stored content (HTTP {{statusCode}}). Query the task again and map its latest reference."
+      },
+      "output": {
+        "taskId": "{{temp.task.id}}",
+        "status": "{{temp.task.status}}",
+        "url": "{{temp.task.url}}",
+        "title": "{{temp.task.data.metadata.title}}",
+        "markdown": "{{temp.markdown}}",
+        "html": "{{body}}",
+        "markdownRef": "{{temp.task.data.markdownRef}}",
+        "htmlRef": "{{temp.task.data.htmlRef}}",
+        "links": "{{temp.task.data.links}}",
+        "truncated": "{{temp.task.data.truncated}}",
+        "metadata": "{{temp.task.data.metadata}}"
+      }
+    }
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "crawlId": "EXAMPLE_CRAWL_ID",
+  "pages": [
+    {
+      "url": "https://example.org/",
+      "status": "completed",
+      "success": true
+    }
+  ],
+  "total": 1
+}

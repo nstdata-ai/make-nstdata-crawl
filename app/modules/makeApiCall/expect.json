@@ -1,0 +1,94 @@
+[
+  {
+    "name": "url",
+    "label": "URL",
+    "type": "text",
+    "required": true,
+    "help": "Enter a path relative to https://api.nstdata.io, for example /api/v1/crawl/{crawlId}. Put query parameters below.",
+    "validate": {
+      "pattern": "^/api/v[0-9]+(?:/[A-Za-z0-9_-]+)+/?$"
+    }
+  },
+  {
+    "name": "method",
+    "label": "Method",
+    "type": "select",
+    "required": true,
+    "options": [
+      {
+        "value": "GET",
+        "label": "GET"
+      },
+      {
+        "value": "POST",
+        "label": "POST"
+      },
+      {
+        "value": "PUT",
+        "label": "PUT"
+      },
+      {
+        "value": "PATCH",
+        "label": "PATCH"
+      },
+      {
+        "value": "DELETE",
+        "label": "DELETE"
+      }
+    ],
+    "default": "GET"
+  },
+  {
+    "name": "headers",
+    "label": "Headers",
+    "type": "array",
+    "spec": [
+      {
+        "name": "key",
+        "label": "Key",
+        "type": "text",
+        "required": true,
+        "validate": {
+          "pattern": "^(?:[Aa]ccept|[Cc]ontent-[Tt]ype|[Aa]ccept-[Ll]anguage|[Xx]-[Rr]equest-[Ii][Dd])$"
+        }
+      },
+      {
+        "name": "value",
+        "label": "Value",
+        "type": "text"
+      }
+    ],
+    "default": [
+      {
+        "key": "Content-Type",
+        "value": "application/json"
+      }
+    ],
+    "help": "Accept, Content-Type, Accept-Language or X-Request-ID. Authentication is added automatically."
+  },
+  {
+    "name": "qs",
+    "label": "Query string",
+    "type": "array",
+    "spec": [
+      {
+        "name": "key",
+        "label": "Key",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "value",
+        "label": "Value",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "name": "body",
+    "label": "Body",
+    "type": "text",
+    "multiline": true,
+    "help": "Enter a JSON request body for write methods. Leave blank for GET."
+  }
+]

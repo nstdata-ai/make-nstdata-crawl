@@ -1,0 +1,70 @@
+{
+  "url": "https://mcp.nstdata.io/crawl",
+  "method": "POST",
+  "type": "json",
+  "followRedirects": false,
+  "followAllRedirects": false,
+  "log": {
+    "sanitize": [
+      "request.headers.authorization",
+      "request.headers.Authorization",
+      "request.headers.x-api-key",
+      "request.url",
+      "request.qs",
+      "request.body",
+      "response.body",
+      "response.headers.set-cookie"
+    ]
+  },
+  "headers": {
+    "Authorization": "Bearer {{connection.accessToken}}",
+    "Accept": "application/json, text/event-stream",
+    "MCP-Protocol-Version": "2025-06-18"
+  },
+  "body": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "nstdata_crawl_status",
+      "arguments": {
+        "crawlId": "{{parameters.crawlId}}"
+      }
+    }
+  },
+  "repeat": {
+    "condition": "{{parameters.wait && !temp.rpc.result.isError && (temp.rpc.result.structuredContent.status === 'processing' || temp.rpc.result.structuredContent.status === 'pending' || temp.rpc.result.structuredContent.status === 'queued' || temp.rpc.result.structuredContent.status === 'running' || temp.rpc.result.structuredContent.status === 'scraping')}}",
+    "delay": 3000,
+    "limit": 5
+  },
+  "response": {
+    "type": "text",
+    "temp": {
+      "rpc": "{{parseJSON(trim(replace(trim(body), '/^(event: *message[^a-z]+)?data: */', emptystring)))}}"
+    },
+    "valid": {
+      "condition": "{{statusCode === 200 && temp.rpc.id === 1 && !temp.rpc.error && !temp.rpc.result.isError && temp.rpc.result.structuredContent && (temp.rpc.result.structuredContent.status && temp.rpc.result.structuredContent.status !== 'failed' && temp.rpc.result.structuredContent.status !== 'expired' && temp.rpc.result.structuredContent.status !== 'cancelled' && temp.rpc.result.structuredContent.status !== 'canceled')}}",
+      "message": "Crawl MCP failed (HTTP {{statusCode}}, MCP {{if(ifempty(temp.rpc.result.structuredContent.errorCode, temp.rpc.result.structuredContent.error.code) === 'OUTPUT_LIMIT' || ifempty(temp.rpc.result.structuredContent.errorCode, temp.rpc.result.structuredContent.error.code) === 'UPSTREAM_ERROR' || ifempty(temp.rpc.result.structuredContent.errorCode, temp.rpc.result.structuredContent.error.code) === 'RATE_LIMITED' || ifempty(temp.rpc.result.structuredContent.errorCode, temp.rpc.result.structuredContent.error.code) === 'AUTHORIZATION_FAILED' || ifempty(temp.rpc.result.structuredContent.errorCode, temp.rpc.result.structuredContent.error.code) === 'TIMEOUT' || ifempty(temp.rpc.result.structuredContent.errorCode, temp.rpc.result.structuredContent.error.code) === 'CANCELLED', ifempty(temp.rpc.result.structuredContent.errorCode, temp.rpc.result.structuredContent.error.code), 'unknown')}}). Check the crawl ID and workspace."
+    },
+    "error": {
+      "401": {
+        "message": "Authorization expired (HTTP 401). Reconnect Nstdata Crawl OAuth."
+      },
+      "403": {
+        "message": "Access denied (HTTP 403). Check the Crawl grant and workspace."
+      },
+      "429": {
+        "message": "Rate limit reached (HTTP 429). Wait before checking the same task again."
+      },
+      "message": "Crawl MCP request failed (HTTP {{statusCode}}). Check the dashboard before submitting again."
+    },
+    "output": {
+      "crawlId": "{{parameters.crawlId}}",
+      "status": "{{temp.rpc.result.structuredContent.status}}",
+      "total": "{{temp.rpc.result.structuredContent.total}}",
+      "completed": "{{temp.rpc.result.structuredContent.completed}}",
+      "failed": "{{temp.rpc.result.structuredContent.failed}}",
+      "pending": "{{temp.rpc.result.structuredContent.pending}}"
+    }
+  }
+}

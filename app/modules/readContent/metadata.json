@@ -1,0 +1,6 @@
+{
+  "name": "readContent",
+  "label": "Read referenced content",
+  "description": "Retrieves Markdown or HTML stored by Nstdata.",
+  "typeId": 4
+}

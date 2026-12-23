@@ -1,0 +1,49 @@
+{
+  "url": "https://api.nstdata.io/api/v1/api/user/info",
+  "method": "GET",
+  "followRedirects": false,
+  "followAllRedirects": false,
+  "headers": {
+    "x-api-key": "{{parameters.apiKey}}"
+  },
+  "log": {
+    "sanitize": [
+      "request.headers.x-api-key",
+      "request.headers.X-API-Key",
+      "request.qs.st",
+      "request.url",
+      "request.body",
+      "response.body",
+      "response.headers.set-cookie"
+    ]
+  },
+  "response": {
+    "type": "json",
+    "error": {
+      "401": {
+        "message": "Authentication failed (HTTP 401). Check the API key in your connection."
+      },
+      "403": {
+        "message": "Access denied (HTTP 403). Check Crawl access for the selected workspace."
+      },
+      "404": {
+        "message": "Resource not found (HTTP 404). Check the ID, workspace and API path. For expired references, query the task again."
+      },
+      "408": {
+        "message": "Request timed out (HTTP 408). Check the dashboard before submitting again."
+      },
+      "429": {
+        "message": "Rate limit reached (HTTP 429). Wait before checking the same task again."
+      },
+      "message": "Nstdata request failed (HTTP {{statusCode}}). Check the dashboard before creating another task."
+    },
+    "metadata": {
+      "type": "text",
+      "value": "Nstdata Crawl"
+    },
+    "valid": {
+      "condition": "{{statusCode === 200 && body.err === false && body.code === 200 && ifempty(body.data.email, emptystring) !== emptystring}}",
+      "message": "Nstdata could not verify the account (HTTP {{statusCode}}, API {{if(body.code === 200 || body.code === 400 || body.code === 401 || body.code === 403 || body.code === 404 || body.code === 408 || body.code === 409 || body.code === 422 || body.code === 429 || body.code === 500 || body.code === 502 || body.code === 503 || body.code === 504, body.code, 'unknown')}}). Check the API key and workspace."
+    }
+  }
+}

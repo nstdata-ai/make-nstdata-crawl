@@ -1,0 +1,6 @@
+{
+  "name": "startCrawl",
+  "label": "Start a crawl",
+  "description": "Starts a website crawl from a single URL and returns a crawl ID.",
+  "typeId": 4
+}

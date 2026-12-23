@@ -1,0 +1,36 @@
+{
+  "name": "make-nstdata-crawl",
+  "version": "0.3.0",
+  "description": "Nstdata Crawl custom app for Make",
+  "scripts": {
+    "build": "node src/generate.mjs",
+    "check": "tsc --noEmit && node src/generate.mjs --check && npm run schema && node scripts/blueprints.mjs --check",
+    "test": "npm run check && node --test tests/*.test.mjs",
+    "test:local": "node --test tests/loopback.test.mjs",
+    "upload": "node scripts/upload.ts",
+    "verify": "node scripts/upload.ts --verify",
+    "schema": "node tools/editor-schemas/validate.mjs app && node tools/editor-schemas/validate.mjs oauth",
+    "examples": "node scripts/blueprints.mjs"
+  },
+  "author": "Nstdata",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@makehq/sdk": "1.23.0"
+  },
+  "devDependencies": {
+    "@nstdata-ai/crawl": "2.0.1",
+    "@types/node": "26.6.12",
+    "ajv": "8.20.0",
+    "typescript": "7.1.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nstdata-ai/make-nstdata-crawl.git"
+  },
+  "homepage": "https://github.com/nstdata-ai/make-nstdata-crawl#readme"
+}

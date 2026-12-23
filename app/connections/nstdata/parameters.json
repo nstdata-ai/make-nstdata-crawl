@@ -1,0 +1,9 @@
+[
+  {
+    "name": "apiKey",
+    "label": "API key",
+    "type": "password",
+    "required": true,
+    "help": "Use a key with Crawl access from the [Nstdata dashboard](https://app.nstdata.io/). Saving this connection does not submit a scrape."
+  }
+]

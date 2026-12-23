@@ -1,0 +1,6 @@
+{
+  "name": "scrapePageOAuth",
+  "label": "Scrape a page (OAuth)",
+  "description": "Scrapes one webpage or returns a task ID for later retrieval.",
+  "typeId": 4
+}

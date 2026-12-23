@@ -1,0 +1,6 @@
+{
+  "name": "listCrawledPages",
+  "label": "List crawled pages",
+  "description": "Lists individual page results from a completed website crawl.",
+  "typeId": 9
+}

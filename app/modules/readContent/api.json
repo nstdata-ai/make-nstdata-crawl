@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "url": "/api/v1/crawl/storage/read",
+  "qs": {
+    "st": "{{parameters.reference}}"
+  },
+  "response": {
+    "type": "text",
+    "valid": {
+      "condition": "{{statusCode === 200}}",
+      "message": "Could not read stored content (HTTP {{statusCode}}). Query the task again and map its latest reference."
+    },
+    "output": {
+      "markdown": "{{if(parameters.format === 'markdown', body, undefined)}}",
+      "html": "{{if(parameters.format === 'html', body, undefined)}}"
+    }
+  }
+}

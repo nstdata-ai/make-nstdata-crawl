@@ -1,0 +1,47 @@
+{
+  "name": "Nstdata Crawl · Page to Markdown",
+  "flow": [
+    {
+      "id": 1,
+      "module": "app#nstdata-crawl:scrapePage",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "url": "https://example.org/",
+        "formats": [
+          "markdown"
+        ],
+        "onlyMainContent": true,
+        "mode": "sync",
+        "resolveRefs": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Read one page"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 1,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "slots": null,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "notes": []
+  }
+}

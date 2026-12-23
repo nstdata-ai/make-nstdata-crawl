@@ -1,0 +1,12 @@
+[
+  {
+    "name": "crawlId",
+    "label": "Crawl ID",
+    "type": "text"
+  },
+  {
+    "name": "status",
+    "label": "Status",
+    "type": "text"
+  }
+]

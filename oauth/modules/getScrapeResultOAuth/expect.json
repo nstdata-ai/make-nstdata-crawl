@@ -1,0 +1,21 @@
+[
+  {
+    "name": "taskId",
+    "label": "Task ID",
+    "type": "text",
+    "required": true,
+    "validate": {
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "help": "Map the task ID returned by Scrape a page."
+  },
+  {
+    "name": "wait",
+    "label": "Wait briefly for completion",
+    "type": "boolean",
+    "required": true,
+    "default": false,
+    "help": "Repeat the status check up to five times at three-second intervals. If still running, check the same ID later.",
+    "advanced": true
+  }
+]

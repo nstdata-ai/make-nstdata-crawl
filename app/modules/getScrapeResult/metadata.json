@@ -1,0 +1,6 @@
+{
+  "name": "getScrapeResult",
+  "label": "Get a scrape result",
+  "description": "Retrieves the current status and content of a single-page task.",
+  "typeId": 4
+}

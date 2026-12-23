@@ -1,0 +1,9 @@
+{
+  "name": "nstdata-crawl",
+  "label": "Nstdata Crawl",
+  "theme": "#4226DE",
+  "language": "en",
+  "audience": "global",
+  "private": true,
+  "description": "Convert webpages to Markdown, HTML or links and crawl websites with Nstdata Crawl."
+}

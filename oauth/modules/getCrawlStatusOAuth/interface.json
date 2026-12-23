@@ -1,0 +1,32 @@
+[
+  {
+    "name": "crawlId",
+    "label": "Crawl ID",
+    "type": "text"
+  },
+  {
+    "name": "status",
+    "label": "Status",
+    "type": "text"
+  },
+  {
+    "name": "total",
+    "label": "Total",
+    "type": "number"
+  },
+  {
+    "name": "completed",
+    "label": "Completed",
+    "type": "number"
+  },
+  {
+    "name": "failed",
+    "label": "Failed",
+    "type": "number"
+  },
+  {
+    "name": "pending",
+    "label": "Pending",
+    "type": "number"
+  }
+]

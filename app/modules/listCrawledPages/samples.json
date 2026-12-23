@@ -1,0 +1,15 @@
+{
+  "crawlId": "EXAMPLE_CRAWL_ID",
+  "taskId": "EXAMPLE_TASK_ID",
+  "status": "completed",
+  "success": true,
+  "url": "https://example.org/",
+  "title": "Example Domain",
+  "markdown": "# Example Domain",
+  "metadata": {
+    "statusCode": 200,
+    "title": "Example Domain",
+    "language": "en"
+  },
+  "truncated": false
+}

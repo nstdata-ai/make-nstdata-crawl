@@ -1,0 +1,31 @@
+[
+  {
+    "name": "crawlId",
+    "label": "Crawl ID",
+    "type": "text",
+    "required": true,
+    "validate": {
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "help": "Map the crawl ID returned by Start a crawl."
+  },
+  {
+    "name": "afterCursor",
+    "label": "After cursor",
+    "type": "text",
+    "advanced": true,
+    "help": "Resume after the last fully processed batch. Leave blank to start at the beginning."
+  },
+  {
+    "name": "limit",
+    "label": "Limit",
+    "type": "uinteger",
+    "required": true,
+    "default": 10,
+    "validate": {
+      "min": 1,
+      "max": 500
+    },
+    "help": "Maximum page records returned in this run. This does not change the crawl budget."
+  }
+]

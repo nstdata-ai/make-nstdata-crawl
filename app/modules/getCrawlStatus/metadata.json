@@ -1,0 +1,6 @@
+{
+  "name": "getCrawlStatus",
+  "label": "Get crawl status",
+  "description": "Checks the progress and page counts of an existing crawl.",
+  "typeId": 4
+}

@@ -1,0 +1,6 @@
+{
+  "name": "getCrawlStatusOAuth",
+  "label": "Get crawl status (OAuth)",
+  "description": "Checks the progress and page counts of an existing crawl.",
+  "typeId": 4
+}

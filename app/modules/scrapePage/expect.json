@@ -1,0 +1,121 @@
+[
+  {
+    "name": "url",
+    "label": "Page URL",
+    "type": "url",
+    "required": true,
+    "help": "Map a public HTTP or HTTPS URL. Each submission can use Crawl credits.",
+    "validate": {
+      "pattern": "^https?://[^/\\s@]+(?:[/?#][^\\s]*)?$"
+    }
+  },
+  {
+    "name": "mode",
+    "label": "Return",
+    "type": "select",
+    "required": true,
+    "options": [
+      {
+        "value": "sync",
+        "label": "Wait for the page"
+      },
+      {
+        "value": "async",
+        "label": "Return a task ID"
+      }
+    ],
+    "default": "sync",
+    "help": "Use a task ID for slow pages. If a submission times out, check the dashboard before sending it again."
+  },
+  {
+    "name": "formats",
+    "label": "Output formats",
+    "type": "select",
+    "required": true,
+    "options": [
+      {
+        "value": "markdown",
+        "label": "Markdown"
+      },
+      {
+        "value": "html",
+        "label": "HTML"
+      },
+      {
+        "value": "links",
+        "label": "Links"
+      }
+    ],
+    "default": [
+      "markdown"
+    ],
+    "multiple": true
+  },
+  {
+    "name": "onlyMainContent",
+    "label": "Only main content",
+    "type": "boolean",
+    "required": true,
+    "default": true,
+    "help": "Exclude navigation and other secondary content.",
+    "advanced": true
+  },
+  {
+    "name": "jsRender",
+    "label": "JavaScript rendering",
+    "type": "collection",
+    "advanced": true,
+    "help": "Leave empty for normal requests. Configure a wait for a dynamic page.",
+    "spec": [
+      {
+        "name": "waitFor",
+        "label": "Wait (milliseconds)",
+        "type": "uinteger",
+        "validate": {
+          "min": 0
+        }
+      },
+      {
+        "name": "waitForSelector",
+        "label": "Wait for CSS selector",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "name": "targetSelector",
+    "label": "Content CSS selector",
+    "type": "text",
+    "advanced": true,
+    "help": "For example, article or main."
+  },
+  {
+    "name": "removeSelectors",
+    "label": "Remove CSS selectors",
+    "type": "array",
+    "advanced": true,
+    "spec": {
+      "type": "text"
+    }
+  },
+  {
+    "name": "timeout",
+    "label": "Page timeout (milliseconds)",
+    "type": "uinteger",
+    "advanced": true,
+    "validate": {
+      "min": 1,
+      "max": 60000
+    },
+    "help": "Crawl page timeout in milliseconds. For slow pages, use an asynchronous scrape."
+  },
+  {
+    "name": "resolveRefs",
+    "label": "Read referenced content",
+    "type": "boolean",
+    "required": true,
+    "default": true,
+    "help": "Fetch missing Markdown and HTML from storage on completion. Disable to pass references to a later module.",
+    "advanced": true
+  }
+]

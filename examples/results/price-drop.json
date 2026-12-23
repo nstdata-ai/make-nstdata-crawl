@@ -1,0 +1,17 @@
+{
+  "market": "amazon.co.jp",
+  "asin": "B00O869KJE",
+  "seller": "DEMOSELLER",
+  "country": "JP",
+  "currency": "JPY",
+  "previous": 720,
+  "price": 648,
+  "threshold": 0.1,
+  "change": -0.1,
+  "proof": "matched",
+  "status": "ok",
+  "decision": "price_drop",
+  "alert": true,
+  "dispatch": "PREVIEW",
+  "recipient": ""
+}

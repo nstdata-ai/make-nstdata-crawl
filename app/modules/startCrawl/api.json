@@ -1,0 +1,30 @@
+{
+  "method": "POST",
+  "url": "/api/v1/crawl",
+  "type": "json",
+  "body": {
+    "url": "{{parameters.url}}",
+    "maxPages": "{{parameters.maxPages}}",
+    "maxDepth": "{{parameters.maxDepth}}",
+    "formats": "{{parameters.formats}}",
+    "onlyMainContent": "{{parameters.onlyMainContent}}",
+    "jsRender": "{{parameters.jsRender}}",
+    "targetSelector": "{{parameters.targetSelector}}",
+    "removeSelectors": "{{parameters.removeSelectors}}",
+    "timeout": "{{parameters.timeout}}",
+    "includeUrls": "{{parameters.includeUrls}}",
+    "excludeUrls": "{{parameters.excludeUrls}}",
+    "ignoreQuery": "{{parameters.ignoreQuery}}"
+  },
+  "response": {
+    "type": "json",
+    "valid": {
+      "condition": "{{statusCode >= 200 && statusCode < 300 && body.err === false && body.code === 200 && body.data !== undefined && body.data !== null && body.data.id && body.data.status !== 'failed' && body.data.status !== 'expired' && body.data.status !== 'cancelled' && body.data.status !== 'canceled'}}",
+      "message": "Invalid crawl response (HTTP {{statusCode}}, API {{if(body.code === 200 || body.code === 400 || body.code === 401 || body.code === 403 || body.code === 404 || body.code === 408 || body.code === 409 || body.code === 422 || body.code === 429 || body.code === 500 || body.code === 502 || body.code === 503 || body.code === 504, body.code, 'unknown')}}, task {{if(body.data.status === 'failed' || body.data.status === 'expired' || body.data.status === 'canceled' || body.data.status === 'cancelled', body.data.status, 'unknown')}}). Check the dashboard before submitting another crawl."
+    },
+    "output": {
+      "crawlId": "{{body.data.id}}",
+      "status": "{{ifempty(body.data.status, 'processing')}}"
+    }
+  }
+}

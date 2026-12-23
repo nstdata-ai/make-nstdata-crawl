@@ -1,0 +1,6 @@
+{
+  "name": "scrapePage",
+  "label": "Scrape a page",
+  "description": "Scrapes one webpage or returns a task ID for later retrieval.",
+  "typeId": 4
+}

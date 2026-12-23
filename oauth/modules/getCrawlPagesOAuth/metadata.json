@@ -1,0 +1,6 @@
+{
+  "name": "getCrawlPagesOAuth",
+  "label": "Get a batch of pages (OAuth)",
+  "description": "Returns one batch of crawled pages and a cursor for the next batch.",
+  "typeId": 4
+}

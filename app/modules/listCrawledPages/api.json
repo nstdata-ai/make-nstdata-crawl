@@ -1,0 +1,48 @@
+{
+  "method": "GET",
+  "url": "/api/v1/crawl/{{parameters.crawlId}}/pages",
+  "qs": {
+    "limit": "{{min(20, parameters.limit)}}",
+    "after_cursor": "{{ifempty(parameters.afterCursor, undefined)}}"
+  },
+  "response": {
+    "type": "json",
+    "temp": {
+      "seen": "{{add(ifempty(temp.seen, emptyarray), ifempty(temp.next, ifempty(parameters.afterCursor, emptystring)))}}",
+      "next": "{{body.data.nextCursor}}",
+      "size": "{{length(ifempty(body.data.data, emptyarray))}}",
+      "count": "{{ifempty(temp.count, 0) + length(ifempty(body.data.data, emptyarray))}}"
+    },
+    "valid": {
+      "condition": "{{statusCode === 200 && body.err === false && body.code === 200 && body.data !== undefined && body.data !== null && temp.count <= parameters.limit && temp.size <= 20 && (!body.data.nextCursor || (temp.size > 0 && !contains(temp.seen, body.data.nextCursor))) && (temp.count > 0 || body.data.total === 0 || ifempty(parameters.afterCursor, emptystring) !== emptystring)}}",
+      "message": "Invalid or stalled page batch (HTTP {{statusCode}}, API {{if(body.code === 200 || body.code === 400 || body.code === 401 || body.code === 403 || body.code === 404 || body.code === 408 || body.code === 409 || body.code === 422 || body.code === 429 || body.code === 500 || body.code === 502 || body.code === 503 || body.code === 504, body.code, 'unknown')}}, task {{if(body.data.status === 'failed' || body.data.status === 'expired' || body.data.status === 'canceled' || body.data.status === 'cancelled', body.data.status, 'unknown')}}). Keep the existing crawl ID and resume from your last fully processed batch."
+    },
+    "iterate": "{{ifempty(body.data.data, emptyarray)}}",
+    "limit": "{{parameters.limit}}",
+    "output": {
+      "crawlId": "{{parameters.crawlId}}",
+      "taskId": "{{item.taskId}}",
+      "url": "{{item.url}}",
+      "status": "{{item.status}}",
+      "success": "{{item.success}}",
+      "errorCode": "{{item.errorCode}}",
+      "errorMessage": "{{item.errorMessage}}",
+      "nextCursor": "{{body.data.nextCursor}}",
+      "title": "{{item.data.metadata.title}}",
+      "markdown": "{{item.data.markdown}}",
+      "html": "{{item.data.html}}",
+      "markdownRef": "{{item.data.markdownRef}}",
+      "htmlRef": "{{item.data.htmlRef}}",
+      "links": "{{item.data.links}}",
+      "truncated": "{{item.data.truncated}}",
+      "metadata": "{{item.data.metadata}}"
+    }
+  },
+  "pagination": {
+    "condition": "{{body.data.nextCursor && temp.count < parameters.limit}}",
+    "qs": {
+      "after_cursor": "{{body.data.nextCursor}}",
+      "limit": "{{min(20, parameters.limit - temp.count)}}"
+    }
+  }
+}

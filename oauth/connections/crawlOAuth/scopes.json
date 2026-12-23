@@ -1,0 +1,4 @@
+{
+  "crawl:use": "Use Nstdata Crawl tools in the selected workspace",
+  "offline_access": "Refresh this connection while you are offline"
+}

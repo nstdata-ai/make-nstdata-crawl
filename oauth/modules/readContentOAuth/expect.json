@@ -1,0 +1,49 @@
+[
+  {
+    "name": "format",
+    "label": "Format",
+    "type": "select",
+    "required": true,
+    "options": [
+      {
+        "value": "markdown",
+        "label": "Markdown"
+      },
+      {
+        "value": "html",
+        "label": "HTML"
+      }
+    ],
+    "default": "markdown"
+  },
+  {
+    "name": "ref",
+    "label": "Content reference",
+    "type": "text",
+    "required": true,
+    "help": "Map the matching Markdown or HTML reference."
+  },
+  {
+    "name": "offset",
+    "label": "Offset",
+    "type": "uinteger",
+    "required": true,
+    "default": 0,
+    "validate": {
+      "min": 0
+    },
+    "help": "Start at zero or use the previous next offset."
+  },
+  {
+    "name": "length",
+    "label": "Maximum characters",
+    "type": "uinteger",
+    "required": true,
+    "default": 16000,
+    "validate": {
+      "min": 1,
+      "max": 16000
+    },
+    "help": "The service may return a shorter chunk."
+  }
+]

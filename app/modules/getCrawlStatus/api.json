@@ -1,0 +1,27 @@
+{
+  "method": "GET",
+  "url": "/api/v1/crawl/{{parameters.crawlId}}",
+  "repeat": {
+    "condition": "{{parameters.wait && (temp.state === 'processing' || temp.state === 'pending' || temp.state === 'scraping' || temp.state === 'queued' || temp.state === 'running')}}",
+    "delay": 3000,
+    "limit": 5
+  },
+  "response": {
+    "type": "json",
+    "valid": {
+      "condition": "{{statusCode === 200 && body.err === false && body.code === 200 && body.data !== undefined && body.data !== null && body.data.status && body.data.status !== 'failed' && body.data.status !== 'expired' && body.data.status !== 'cancelled' && body.data.status !== 'canceled'}}",
+      "message": "Crawl unavailable or stopped (HTTP {{statusCode}}, API {{if(body.code === 200 || body.code === 400 || body.code === 401 || body.code === 403 || body.code === 404 || body.code === 408 || body.code === 409 || body.code === 422 || body.code === 429 || body.code === 500 || body.code === 502 || body.code === 503 || body.code === 504, body.code, 'unknown')}}, task {{if(body.data.status === 'failed' || body.data.status === 'expired' || body.data.status === 'canceled' || body.data.status === 'cancelled', body.data.status, 'unknown')}}). Check the crawl ID and workspace in the dashboard."
+    },
+    "temp": {
+      "state": "{{body.data.status}}"
+    },
+    "output": {
+      "crawlId": "{{parameters.crawlId}}",
+      "status": "{{body.data.status}}",
+      "total": "{{body.data.total}}",
+      "completed": "{{body.data.completed}}",
+      "failed": "{{body.data.failed}}",
+      "pending": "{{body.data.pending}}"
+    }
+  }
+}

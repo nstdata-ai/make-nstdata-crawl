@@ -1,0 +1,8 @@
+{
+  "crawlId": "EXAMPLE_CRAWL_ID",
+  "status": "completed",
+  "total": 10,
+  "completed": 8,
+  "failed": 2,
+  "pending": 0
+}

@@ -1,0 +1,368 @@
+{
+  "name": "Nstdata Crawl · Amazon competitor monitor · Sheets + Gmail",
+  "flow": [
+    {
+      "id": 8,
+      "module": "util:SetVariables",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "variables": [
+          {
+            "name": "spreadsheetId",
+            "value": "YOUR_SPREADSHEET_ID"
+          },
+          {
+            "name": "emailMode",
+            "value": "PREVIEW"
+          },
+          {
+            "name": "recipient",
+            "value": "alerts@example.invalid"
+          }
+        ],
+        "scope": "roundtrip"
+      },
+      "metadata": {
+        "designer": {
+          "x": -600,
+          "y": 0,
+          "name": "Sheet ID · Email off by default"
+        },
+        "interface": [
+          {
+            "name": "spreadsheetId",
+            "label": "spreadsheetId",
+            "type": "any"
+          },
+          {
+            "name": "emailMode",
+            "label": "emailMode",
+            "type": "any"
+          },
+          {
+            "name": "recipient",
+            "label": "recipient",
+            "type": "any"
+          }
+        ]
+      }
+    },
+    {
+      "id": 1,
+      "module": "google-sheets:makeAPICall",
+      "version": 2,
+      "parameters": {},
+      "mapper": {
+        "url": "/spreadsheets/{{8.spreadsheetId}}/values:batchGetByDataFilter",
+        "method": "POST",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "body": "{\"valueRenderOption\":\"UNFORMATTED_VALUE\",\"majorDimension\":\"ROWS\",\"dataFilters\":[{\"gridRange\":{\"sheetId\":1,\"startRowIndex\":0,\"startColumnIndex\":0,\"endColumnIndex\":4}},{\"gridRange\":{\"sheetId\":2,\"startRowIndex\":0,\"startColumnIndex\":0,\"endColumnIndex\":9}},{\"gridRange\":{\"sheetId\":2,\"startRowIndex\":0,\"startColumnIndex\":24,\"endColumnIndex\":28}}]}"
+      },
+      "metadata": {
+        "designer": {
+          "x": -300,
+          "y": 0,
+          "name": "Read list, history and sellers"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "code:ExecuteCode",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "language": "javascript",
+        "input": [
+          {
+            "name": "batch",
+            "value": "{{1.body}}"
+          }
+        ],
+        "dependencies": [],
+        "inputFormat": "editor",
+        "codeEditorJavascript": "function watch(input) {\n  const list = input.list, history = input.history;\n  if (!Array.isArray(list) || !Array.isArray(history)) throw Error('Missing Watchlist or History range.');\n  const known = new Map(), items=[], skipped=[], seen=new Set();\n  const markets={'amazon.co.jp':['jp','JPY'],'amazon.com':['us','USD'],'amazon.ca':['ca','CAD'],\n    'amazon.com.au':['au','AUD'],'amazon.co.uk':['gb','GBP'],'amazon.in':['in','INR'],\n    ...Object.fromEntries(['de','fr','es','it','nl'].map(cc=>['amazon.'+cc,[cc,'EUR']]))};\n  for (const [i,r] of history.entries()) {\n    const [time,market,asin,currency,price,,,,state]=r;\n    if (state!=='ok' || !/^[A-Z]{3}$/.test(currency) || typeof price!=='number' || !Number.isFinite(price) ||\n        price<=0 || price>1e9 || !/^\\d{4}-\\d\\d-\\d\\dT/.test(time)) continue;\n    const [seller,country,proof]=input.offers?.[i]||[];\n    if(input.offers && (!/^[A-Z0-9]{5,32}$/.test(seller||'') || country!==markets[market]?.[0]?.toUpperCase() ||\n        currency!==markets[market]?.[1] || !['matched','buybox_verified','main_only'].includes(proof)))continue;\n    const key=market+'/'+asin;\n    if(!known.has(key))known.set(key,new Map());\n    const prices=known.get(key);\n    const t=Date.parse(time);\n    const offer=input.offers?currency+'@'+country+'@'+seller:currency;\n    const last=prices.get(offer);\n    if (!Number.isFinite(t) || t>Date.now()+60000 || (last?.t ?? -1)>t) continue;\n    if(last?.t===t && last.price!==price){last.conflict=true;continue}\n    prices.set(offer,{t,price,time});\n  }\n  for(const [i,r] of list.entries()) {\n    if(!/^(1|true|yes|on|是)$/i.test(String(r[0]).trim())) continue;\n    const label=String(r[1]||'').slice(0,90);\n    const source=String(r[2]||'').trim();\n    const pattern=/^https:\\/\\/(?:www\\.)?(amazon\\.(?:com|co\\.jp|co\\.uk|de|fr|ca|es|it|com\\.au|in|nl))\\/(?:[^?#\\s]*?\\/)?(?:dp|gp\\/product)\\/([0-9a-z]{10})(?:[\\/?#]|$)/i;\n    const match=source.match(pattern);\n    const n=String(r[3]??'').trim();\n    const threshold=n==='' ? 0.1 : !/^(?:\\d+(?:\\.\\d+)?|\\.\\d+)%?$/.test(n) ? NaN :\n        n.endsWith('%') ? Number(n.slice(0,-1))/100 : Number(n);\n    if(!match || threshold<=0 || threshold>1 || !Number.isFinite(threshold)) {\n      skipped.push({row:i+2,reason:match?'threshold':'url'});continue;\n    }\n    const market=match[1].toLowerCase(),asin=match[2].toUpperCase(),key=market+'/'+asin;\n    if(seen.has(key)){skipped.push({row:i+2,reason:'duplicate'});continue}\n    seen.add(key);\n    const prior={};\n    for(const [offer,found] of known.get(key)??[]){\n      if(!found.conflict)prior[offer]=input.offers?{price:found.price,time:found.time}:found.price;\n    }\n    const [country,expected]=markets[market];\n    const url='https://www.'+market+(market==='amazon.co.jp'?'/-/en':'')+'/dp/'+asin;\n    const request=JSON.stringify({url,formats:['html'],onlyMainContent:false,proxy:{country},\n      removeSelectors:['script','style','noscript','template','svg']});\n    items.push({market,asin,url,label,threshold,country:country.toUpperCase(),expected,request,prior:JSON.stringify(prior)});\n  }\n  return {items,skipped,activeCount:items.length};\n}\nfunction ranges(input,listHeader,historyHeader){\n  const body=typeof input.batch==='string'?JSON.parse(input.batch):input.batch;\n  const rows=(sheetId,start,title,expected)=>{\n    const matched=body?.valueRanges?.filter(r=>r.dataFilters?.some(f=>f.gridRange?.sheetId===sheetId &&\n      (f.gridRange.startColumnIndex??0)===start))||[];\n    const range=matched[0]?.valueRange,data=range?.values;\n    if(matched.length!==1 || range?.range?.split('!')[0].replaceAll(\"'\",\"\")!==title ||\n      !Array.isArray(data)||expected.some((s,i)=>data[0]?.[i]!==s))throw Error('Check sheet ID and header row: '+expected[0]);\n    return data.slice(1);\n  };\n  return {list:rows(1,0,'Watchlist',listHeader),history:rows(2,0,'History',historyHeader.slice(0,9)),\n    offers:rows(2,24,'History',historyHeader.slice(24))};\n}\nreturn watch(ranges(input,[\"Enabled\",\"Label\",\"Product URL\",\"Drop threshold\"],[\"Time UTC\",\"Market\",\"ASIN\",\"Currency\",\"Price\",\"Previous\",\"Change\",\"Threshold\",\"Status\",\"Decision\",\"Product\",\"Brand\",\"Stars\",\"Ratings\",\"Monthly\",\"Availability\",\"Price source\",\"Quoted price\",\"HTTP\",\"URL\",\"Subject\",\"Email preview\",\"Label\",\"Delivery mode\",\"Seller ID\",\"Requested country\",\"Price check\",\"Compared UTC\"]));"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Validate list and find last valid prices"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{2.result.items}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0,
+          "name": "One ASIN per bundle"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "module": "app#nstdata-crawl:makeApiCall",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "method": "POST",
+        "url": "/api/v1/crawl/scrape",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "body": "{{3.request}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0,
+          "name": "Nstdata · Request local storefront"
+        }
+      },
+      "onerror": [
+        {
+          "id": 14,
+          "module": "builtin:Resume",
+          "version": 1,
+          "parameters": {},
+          "mapper": {},
+          "metadata": {
+            "designer": {
+              "x": 600,
+              "y": 300,
+              "name": "Continue after failed submission"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "module": "app#nstdata-crawl:getScrapeResult",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "taskId": "{{13.body.data.id}}",
+        "wait": true,
+        "resolveRefs": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0,
+          "name": "Nstdata · Read task result"
+        }
+      },
+      "onerror": [
+        {
+          "id": 9,
+          "module": "builtin:Resume",
+          "version": 1,
+          "parameters": {},
+          "mapper": {
+            "status": "fetch_error"
+          },
+          "metadata": {
+            "designer": {
+              "x": 900,
+              "y": 300,
+              "name": "Isolate failed request"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "module": "code:ExecuteCode",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "language": "javascript",
+        "input": [
+          {
+            "name": "html",
+            "value": "{{4.html}}"
+          },
+          {
+            "name": "title",
+            "value": "{{4.title}}"
+          },
+          {
+            "name": "scrapeStatus",
+            "value": "{{4.status}}"
+          },
+          {
+            "name": "truncated",
+            "value": "{{4.truncated}}"
+          },
+          {
+            "name": "canonical",
+            "value": "{{4.metadata.canonical}}"
+          },
+          {
+            "name": "httpStatus",
+            "value": "{{4.metadata.statusCode}}"
+          },
+          {
+            "name": "asin",
+            "value": "{{3.asin}}"
+          },
+          {
+            "name": "market",
+            "value": "{{3.market}}"
+          },
+          {
+            "name": "url",
+            "value": "{{3.url}}"
+          },
+          {
+            "name": "label",
+            "value": "{{3.label}}"
+          },
+          {
+            "name": "prior",
+            "value": "{{3.prior}}"
+          },
+          {
+            "name": "threshold",
+            "value": "{{3.threshold}}"
+          },
+          {
+            "name": "emailMode",
+            "value": "{{8.emailMode}}"
+          },
+          {
+            "name": "recipient",
+            "value": "{{8.recipient}}"
+          },
+          {
+            "name": "country",
+            "value": "{{3.country}}"
+          },
+          {
+            "name": "expected",
+            "value": "{{3.expected}}"
+          }
+        ],
+        "dependencies": [],
+        "inputFormat": "editor",
+        "codeEditorJavascript": "function parse(input) {\n  const {asin,market,url}=input;\n  const titleTag=String(input.title||'');\n  const raw=String(input.html||'');\n  const status=Number(input.httpStatus)||0;\n  const threshold=Number(input.threshold);\n  const prior=typeof input.prior==='string'?JSON.parse(input.prior||'{}'):input.prior||{};\n  const iso=new Date().toISOString();\n  const result={time:iso,market,asin,url,threshold,status:'review',reason:'',title:'',brand:'',stars:null,ratings:null,monthly:'',stock:'',http:status,source:'',rawPrice:'',price:null,currency:'',previous:null,change:null,alert:false,subject:'',message:'',preview:'',decision:'review'};\n  Object.assign(result,{seller:'',country:input.country||'',proof:'',comparedAt:''});\n  const reject=reason=>({...result,status:reason,reason,price:null,previous:null,change:null,alert:false,decision:'review'});\n  if(input.scrapeStatus==='fetch_error')return reject('fetch_error');\n  if(input.scrapeStatus && input.scrapeStatus!=='completed')return reject('task_incomplete');\n  if (/just a moment|robot check|captcha|verify (?:you|that)|access denied|continue shopping|人間である|ロボットではない|ご迷惑をおかけ|automated access/i.test(titleTag) ||\n      /<form\\b[^>]{0,500}(?:validateCaptcha|challenge-platform)|id=[\"']captchacharacters|click the button below to continue shopping/i.test(raw.slice(0,120000))) return reject('blocked');\n  if (status!==200) return reject('http_or_metadata');\n  if (!raw || input.truncated===true || String(input.truncated)==='true') return reject('incomplete_html');\n  if(!/^[A-Z0-9]{10}$/.test(asin) || !/^amazon\\.[a-z.]+$/.test(market) || !Number.isFinite(threshold)||threshold<=0||threshold>1)return reject('invalid_input');\n  const canonical=String(input.canonical||'').match(/^https:\\/\\/(?:www\\.)?(amazon\\.[a-z.]+)\\/(?:[^?#\\s]*?\\/)?(?:dp|gp\\/product)\\/([A-Z0-9]{10})(?:[\\/?#]|$)/i);\n  if(!canonical)return reject('unverified');\n  if(canonical[1].toLowerCase()!==market)return reject('market_changed');\n  if(canonical[2].toUpperCase()!==asin)return reject('asin_changed');\n  const doc=raw.replace(/<!--[\\s\\S]*?-->|<(script|style|noscript|template)\\b[^>]*>[\\s\\S]*?<\\/\\1\\s*>/gi,' ');\n  const attrs=(tag,name)=>tag?.match(new RegExp('(?:^|\\\\s)'+name+'\\\\s*=\\\\s*([\"\\\\x27])([^\"\\\\x27]*)\\\\1','i'))?.[2]||'';\n  const plain=s=>String(s||'').replace(/<[^>]+>/g,' ').replace(/&(#x[0-9a-f]+|#\\d+|[a-z]+);/ig,(_,entity)=>{\n    const code=entity[0]==='#'?parseInt(entity.slice(entity[1]==='x'?2:1),entity[1]==='x'?16:10):NaN;\n    if(Number.isInteger(code)&&code>0&&code<=1114111)return String.fromCodePoint(code);\n    return ({nbsp:' ',yen:'¥',amp:'&',lt:'<',gt:'>',pound:'£',euro:'€',quot:'\"',apos:\"'\"})[entity.toLowerCase()]||_;\n  }).replace(/[\\s\\u200b\\u200e\\u200f]+/g,' ').trim();\n  // Limit the search to a known product element and stop at its closing tag.\n  function element(scope,id) {\n    const head=new RegExp('<([a-z][a-z0-9]*)\\\\b[^<>]*?\\\\sid=[\"\\\\x27]'+id+'[\"\\\\x27][^<>]*>','i').exec(scope);\n    if(!head)return null;\n    const tag=head[1].toLowerCase(),from=head.index+head[0].length;\n    if(['input','meta','link','img'].includes(tag))return {head:head[0],body:''};\n    const tags=new RegExp('<(/?)'+tag+'(?:\\\\s[^<>]*?)?>','ig');\n    tags.lastIndex=from;\n    let depth=1,m;\n    while((m=tags.exec(scope))&&m.index-from<400000) {\n      if(m[1])depth--;else if(!m[0].endsWith('/>'))depth++;\n      if(depth===0)return {head:head[0],body:scope.slice(from,m.index)};\n    }\n    return null;\n  }\n  const byId=id=>element(doc,id);\n  const val=id=>plain(byId(id)?.body);\n  if(/<[^<>]*\\sid=[\"']buybox[\"'][^<>]*>[\\s\\S]*<[^<>]*\\sid=[\"']buybox[\"']/i.test(doc))return reject('conflicting_offers');\n  const box=byId('buybox')?.body || byId('desktop_buybox')?.body || '';\n  const inputs=new Map();\n  for(const [tag] of box.matchAll(/<input\\b[^<>]{0,1500}>/ig)){\n    const id=attrs(tag,'id');\n    if(!['merchantID','ASIN'].includes(id)&&!id.startsWith('items[0.base][customerVisiblePrice]'))continue;\n    const v=attrs(tag,'value').trim();\n    if(!v)continue;\n    if(inputs.has(id)&&inputs.get(id)!==v)return reject('conflicting_offers');\n    inputs.set(id,v);\n  }\n  const selected=inputs.get('ASIN')||attrs(byId('ASIN')?.head,'value');\n  if(selected && selected.toUpperCase()!==asin)return reject('variant_changed');\n  const merchant=inputs.get('merchantID')||'';\n  if(/^[A-Z0-9]{5,32}$/.test(merchant))result.seller=merchant;\n  result.title=val('productTitle').slice(0,350);\n  if(!result.title)return reject('no_product');\n  result.brand=val('bylineInfo').replace(/^Visit the (.+) Store$/i,'$1').replace(/^(?:Brand|ブランド|Marke|Marca)\\s*[:：]\\s*/i,'').replace(/のストアを表示$/,'').slice(0,110);\n  const pop=byId('acrPopover');\n  const rate=attrs(pop?.head,'title')||plain(pop?.body);\n  const rating=rate.match(/(?:うち|von 5 Sternen\\s*[:：]?)\\s*(\\d(?:[.,]\\d)?)/i)?.[1]||rate.match(/(?:^|\\s)([0-5](?:[.,]\\d)?)\\s*(?:out of 5|von 5|sur 5|de 5|\\/\\s*5)/i)?.[1];\n  if(rating&&Number(rating.replace(',','.'))<=5)result.stars=Number(rating.replace(',','.'));\n  const count=val('acrCustomerReviewText').match(/^\\s*\\(?([0-9]{1,3}(?:[,\\. ]\\d{3})+|[0-9]+)\\)?(?:\\s*(?:ratings?|reviews?|個の評価|件|Bewertungen|évaluations))?$/i);\n  if(count)result.ratings=Number(count[1].replace(/\\D/g,''));\n  result.monthly=val('socialProofingAsinFaceout_feature_div').slice(0,110);\n  result.stock=val('availability').slice(0,100);\n  const delivery=(plain(box)+' '+result.stock+' '+val('deliveryBlockMessage')).match(\n    /(?:this item |this product )?(?:cannot|can['’]t) be (?:shipped|delivered) to (?:your |the )?(?:selected )?(?:delivery )?(?:location|address)|この商品は[^。]{0,60}お届けできません/i);\n  if(delivery){\n    result.stock=delivery[0];\n    return reject('delivery_restricted');\n  }\n  if(/unavailable|out of stock|temporarily out|在庫切れ|在庫がありません|nicht verfügbar|indisponible/i.test(result.stock))return reject('unavailable');\n  function money(s) {\n    const text=plain(s).replace(/[\\s\\u00a0]/g,'').replace(/￥/g,'¥');\n    const match=text.match(/^(US\\$|CA\\$|A\\$|[A-Z]{3}|[$¥£€₹฿])?([0-9][0-9.,]*)([A-Z]{3}|€|£|¥|円|₹|฿)?$/i);\n    if(!match || !!match[1]===!!match[3])return null;\n    const sym=(match[1]||match[3]).toUpperCase().replace('฿','THB');\n    const currency=({'US$':'USD','CA$':'CAD','A$':'AUD','€':'EUR','£':'GBP','円':'JPY','₹':'INR','¥':market==='amazon.co.jp'?'JPY':'','$':({'amazon.com':'USD','amazon.ca':'CAD','amazon.com.au':'AUD'})[market]||''})[sym]??sym;\n    if(!/^(USD|JPY|EUR|GBP|CAD|AUD|INR|THB|SGD|HKD|NZD|CNY|TWD|KRW|BRL|MXN|AED|SAR|CHF|PLN|SEK|DKK|NOK|TRY|ZAR|ILS|PHP|MYR|IDR|VND)$/.test(currency))return null;\n    let q=match[2];\n    if(/^\\d{1,3}(,\\d{3})+(\\.\\d{2})?$/.test(q))q=q.replace(/,/g,'');\n    else if(/^\\d{1,3}(\\.\\d{3})+(,\\d{2})?$/.test(q))q=q.replace(/\\./g,'').replace(',','.');\n    else if(/^\\d+(?:[.,]\\d{2})?$/.test(q))q=q.replace(',','.');\n    else return null;\n    const price=Number(q);\n    if(!Number.isFinite(price)||price<=0||price>1e9||(/^(JPY|KRW|VND)$/.test(currency)&&!Number.isInteger(price)))return null;\n    return {currency,price,rawPrice:plain(s)};\n  }\n  const prices=[],evidence=[];\n  function add(text,source) {\n    const m=money(text);\n    if(m){prices.push(m);evidence.push(source)}\n    else if(plain(text)){result.rawPrice=plain(text).slice(0,80);result.source=source}\n  }\n  for(const id of ['corePrice_feature_div','corePriceDisplay_desktop_feature_div','apex_desktop','price_inside_buybox','priceblock_dealprice','priceblock_ourprice']) {\n    const block=byId(id);if(!block)continue;\n    const target=attrs(block.head,'data-csa-c-asin');\n    if(target&&target!==asin)return reject('variant_changed');\n    if(id.startsWith('price')){add(block.body,id);continue}\n    for(const m of block.body.matchAll(/<span\\b([^<>]{0,650})>\\s*<span\\b[^<>]*class=[\"'][^\"']*\\ba-offscreen\\b[^\"']*[\"'][^<>]*>([^<>]{1,64})<\\/span>/ig)) {\n      const cl=attrs(m[1],'class');\n      if(!/\\ba-price\\b/i.test(cl)||/a-text-price|basisprice|listprice|unitprice|perunit|savings|aok-hidden/i.test(cl))continue;\n      if(/priceToPay|apex-pricetopay-value|reinventPricePriceToPayMargin/i.test(cl))add(m[2],id);\n    }\n  }\n  // Only use the purchase form for the selected item, never another offer or a carousel.\n  const field=k=>inputs.get('items[0.base][customerVisiblePrice]['+k+']')||'';\n  const amount=field('amount'),currency=field('currencyCode'),display=field('displayString');\n  const shown=money(display);\n  if(amount||currency||display){\n    const numeric=/^\\d{1,10}(?:\\.\\d{1,6})?$/.test(amount)?Number(amount):NaN;\n    const disagree=shown && ((currency&&shown.currency!==currency)||shown.price!==numeric);\n    if(disagree || prices.some(p=>(currency&&p.currency!==currency) ||\n      (amount&&p.price!==numeric) || (shown&&(shown.currency!==p.currency||shown.price!==p.price)))){\n      result.rawPrice=[prices[0]?.rawPrice,display,currency+' '+amount].filter(Boolean).join(' / ').slice(0,160);\n      result.source=[evidence[0],'customerVisiblePrice'].filter(Boolean).join(' + ');\n      return reject('conflicting_prices');\n    }\n    if(selected && result.seller && shown && numeric===shown.price && shown.currency===currency){\n      result.proof=prices.length?'matched':'buybox_verified';\n      prices.push(shown);\n      evidence.push('customerVisiblePrice');\n    }\n  }\n  if(!prices.length)return reject(result.rawPrice?'unsupported_price':'no_main_price');\n  if(result.rawPrice || new Set(prices.map(p=>p.currency+'|'+p.price)).size!==1){\n    result.rawPrice=[...new Set([...prices.map(p=>p.rawPrice),result.rawPrice].filter(Boolean))].join(' / ').slice(0,160);\n    result.source=[...new Set([...evidence,result.source].filter(Boolean))].join(', ');\n    return reject('conflicting_prices');\n  }\n  Object.assign(result,prices[0],{status:'ok',source:[...new Set(evidence)].join(', '),decision:'baseline'});\n  if(!result.proof)result.proof='main_only';\n  if(result.country){\n    if(result.currency!==input.expected)return reject('currency_mismatch');\n    if(!selected || !result.seller)return reject('unverified_offer');\n  }\n  const reference=result.country?prior[result.currency+'@'+result.country+'@'+result.seller]:prior[result.currency];\n  const before=Number(result.country?reference?.price:reference);\n  if(!Number.isFinite(before)||before<=0) {\n    if(Object.keys(prior).length)result.decision=result.country?'new_offer':'new_currency';\n    return result;\n  }\n  result.comparedAt=reference?.time||'';\n  result.previous=before;\n  result.change=Number(((result.price-before)/before).toFixed(10));\n  const unit=/^(JPY|KRW|VND)$/.test(result.currency)?1:100;\n  const previousUnits=Math.round(before*unit),currentUnits=Math.round(result.price*unit);\n  result.alert=previousUnits>currentUnits && (previousUnits-currentUnits)/previousUnits>=threshold;\n  result.decision=result.alert?'price_drop':'recorded';\n  if(result.alert){\n    const amount=x=>result.currency+' '+x.toFixed(/^(JPY|KRW|VND)$/.test(result.currency)?0:2);\n    const discount=(-100*result.change).toFixed(2)+'%';\n    const subject='[Amazon] '+asin+' 降价 '+discount;\n    const lines=[result.title,market+' / '+asin,result.seller?'卖家 '+result.seller+' · '+result.country:'',\n      '上次报价 '+amount(before),result.comparedAt?'上次时间 '+result.comparedAt:'','本次报价 '+amount(result.price),'降幅 '+discount,'采集时间 '+iso,url].filter(Boolean);\n    const esc=s=>s.replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'})[c]);\n    result.subject=subject;\n    result.preview=lines.join(' | ');\n    result.message=lines.map(v=>'<p>'+esc(v)+'</p>').join('');\n  }\n  return result;\n}\nfunction pack(r,input) {\n  const recipient=String(input.recipient||'').trim();\n  const live=input.emailMode==='LIVE' && /^[a-z0-9._+%-]+@[a-z0-9.-]+\\.[a-z]{2,}$/i.test(recipient) && !/\\.(invalid|test|example|localhost)$/i.test(recipient);\n  const dispatch=r.alert?(live?'SEND':'PREVIEW'):'SKIP';\n  const row=[r.time,r.market,r.asin,r.currency,r.price,r.previous,r.change,r.threshold,r.status,r.decision,r.title,r.brand,r.stars,r.ratings,r.monthly,r.stock,r.source,r.rawPrice,r.http,r.url,r.subject,r.preview,input.label,dispatch,r.seller,r.country,r.proof,r.comparedAt];\n  return {...r,dispatch,recipient:dispatch==='SEND'?recipient:'',rowBody:JSON.stringify({values:[row.map(v=>v??'')]})};\n}\nconst observed=pack(parse(input),input);\nfunction historyPayload(observed){\n  // Individual cell types keep website text literal, even when it starts with \"=\".\n  const values=JSON.parse(observed.rowBody).values[0].map((v,i)=>{\n    if(v==='')return {};\n    const cell={userEnteredValue:typeof v==='number'?{numberValue:v}:{stringValue:String(v)}};\n    const fmt=[6,7].includes(i)?{type:'PERCENT',pattern:'0.00%'}:[4,5].includes(i)?\n      {type:'NUMBER',pattern:observed.currency==='JPY'?'#,##0':'#,##0.00'}:null;\n    cell.userEnteredFormat={wrapStrategy:'CLIP',...(fmt?{numberFormat:fmt}:{})};\n    return cell;\n  });\n  return JSON.stringify({requests:[{appendCells:{sheetId:2,rows:[{values}],fields:'userEnteredValue,userEnteredFormat'}}]});\n}\nreturn {...observed,writeBody:historyPayload(observed)};"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1200,
+          "y": 0,
+          "name": "Verify, compare and prepare email"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "module": "google-sheets:makeAPICall",
+      "version": 2,
+      "parameters": {},
+      "mapper": {
+        "url": "/spreadsheets/{{8.spreadsheetId}}:batchUpdate",
+        "method": "POST",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "body": "{{5.result.writeBody}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1500,
+          "y": 0,
+          "name": "Append observation to History"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "module": "google-email:sendAnEmail",
+      "version": 4,
+      "parameters": {},
+      "mapper": {
+        "to": [
+          "{{5.result.recipient}}"
+        ],
+        "subject": "{{5.result.subject}}",
+        "content": "{{5.result.message}}",
+        "bodyType": "rawHtml"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1800,
+          "y": 0,
+          "name": "Gmail · Live alerts only"
+        }
+      },
+      "filter": {
+        "name": "LIVE + verified drop only",
+        "conditions": [
+          [
+            {
+              "a": "{{8.emailMode}}",
+              "o": "text:equal",
+              "b": "LIVE"
+            },
+            {
+              "a": "{{5.result.dispatch}}",
+              "o": "text:equal",
+              "b": "SEND"
+            },
+            {
+              "a": "{{5.result.decision}}",
+              "o": "text:equal",
+              "b": "price_drop"
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 1,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": true,
+      "slots": null,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "notes": []
+  }
+}

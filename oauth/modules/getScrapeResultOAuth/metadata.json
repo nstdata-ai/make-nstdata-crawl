@@ -1,0 +1,6 @@
+{
+  "name": "getScrapeResultOAuth",
+  "label": "Get a scrape result (OAuth)",
+  "description": "Retrieves the current status and content of a single-page task.",
+  "typeId": 4
+}

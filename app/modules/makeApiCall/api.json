@@ -1,0 +1,23 @@
+{
+  "url": "https://api.nstdata.io/{{replace(parameters.url, '/^\\//', emptystring)}}",
+  "method": "{{parameters.method}}",
+  "type": "text",
+  "headers": {
+    "{{...}}": "{{toCollection(parameters.headers, 'key', 'value')}}"
+  },
+  "qs": {
+    "{{...}}": "{{toCollection(parameters.qs, 'key', 'value')}}"
+  },
+  "body": "{{if(parameters.method === 'GET', undefined, parameters.body)}}",
+  "response": {
+    "valid": {
+      "condition": "{{statusCode >= 200 && statusCode < 300 && body.err !== true}}",
+      "message": "Nstdata rejected the API call (HTTP {{statusCode}}, API {{if(body.code === 200 || body.code === 400 || body.code === 401 || body.code === 403 || body.code === 404 || body.code === 408 || body.code === 409 || body.code === 422 || body.code === 429 || body.code === 500 || body.code === 502 || body.code === 503 || body.code === 504, body.code, 'unknown')}}). Check the method, relative path and request parameters."
+    },
+    "output": {
+      "body": "{{body}}",
+      "headers": "{{headers}}",
+      "statusCode": "{{statusCode}}"
+    }
+  }
+}

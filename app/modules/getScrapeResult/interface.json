@@ -1,0 +1,92 @@
+[
+  {
+    "name": "taskId",
+    "label": "Task ID",
+    "type": "text"
+  },
+  {
+    "name": "status",
+    "label": "Status",
+    "type": "text"
+  },
+  {
+    "name": "url",
+    "label": "Page URL",
+    "type": "text"
+  },
+  {
+    "name": "title",
+    "label": "Title",
+    "type": "text"
+  },
+  {
+    "name": "markdown",
+    "label": "Markdown",
+    "type": "text"
+  },
+  {
+    "name": "html",
+    "label": "HTML",
+    "type": "text"
+  },
+  {
+    "name": "links",
+    "label": "Links",
+    "type": "array",
+    "spec": {
+      "type": "text"
+    }
+  },
+  {
+    "name": "metadata",
+    "label": "Metadata",
+    "type": "collection",
+    "spec": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "text"
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "text"
+      },
+      {
+        "name": "language",
+        "label": "Language",
+        "type": "text"
+      },
+      {
+        "name": "canonical",
+        "label": "Canonical URL",
+        "type": "text"
+      },
+      {
+        "name": "statusCode",
+        "label": "HTTP status code",
+        "type": "number"
+      },
+      {
+        "name": "ogImage",
+        "label": "Open Graph image",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "name": "markdownRef",
+    "label": "Markdown reference",
+    "type": "text"
+  },
+  {
+    "name": "htmlRef",
+    "label": "HTML reference",
+    "type": "text"
+  },
+  {
+    "name": "truncated",
+    "label": "Truncated",
+    "type": "boolean"
+  }
+]
