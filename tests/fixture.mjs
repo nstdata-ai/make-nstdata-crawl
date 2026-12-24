@@ -11,6 +11,8 @@ const funcs = {
   addSeconds: (date, n) => new Date(date.getTime() + n * 1000),
   addMinutes: (date, n) => new Date(date.getTime() + n * 60000),
   parseJSON: JSON.parse,
+  pick: (source, ...keys) =>
+    Object.fromEntries(keys.filter((k) => Object.hasOwn(source, k)).map((k) => [k, source[k]])),
   trim: (v) => v.trim(),
   ifElse: (test, yes, no) => (test ? yes : no),
   ifempty: (val, alt) => (val == null || val === '' ? alt : val),
@@ -61,14 +63,19 @@ function form(fields, values) {
       throw Error('Missing ' + f.name);
     if (val === undefined) continue;
     if (f.type === 'uinteger' && (!Number.isSafeInteger(val) || val < 0)) throw Error('Invalid ' + f.name);
-    if (f.type === 'select') {
+    if (!f.required && val === '') continue;
+    if (f.type === 'select' && !f.editable) {
       const choices = f.multiple ? val : [val];
       if (!Array.isArray(choices) || choices.some((x) => !f.options.some((o) => o.value === x)))
         throw Error('Invalid ' + f.name);
     }
     if (f.validate?.pattern && !new RegExp(f.validate.pattern).test(val)) throw Error('Invalid ' + f.name);
-    if (val < f.validate?.min || val > f.validate?.max) throw Error('Out of range ' + f.name);
-    if (f.type === 'array' && Array.isArray(f.spec)) val.forEach((row) => form(f.spec, row));
+    const magnitude = typeof val === 'string' ? val.length : val;
+    if (magnitude < f.validate?.min || magnitude > f.validate?.max) throw Error('Out of range ' + f.name);
+    if (f.type === 'array' && (!Array.isArray(val) || val.length > f.validate?.maxItems))
+      throw Error('Invalid ' + f.name);
+    if (f.type === 'boolean' && typeof val !== 'boolean') throw Error('Invalid ' + f.name);
+    if (f.type === 'array' && Array.isArray(f.spec)) val = val.map((row) => form(f.spec, row));
     if (f.type === 'collection') val = form(f.spec, val);
     out[f.name] = val;
   }

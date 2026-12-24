@@ -10,7 +10,9 @@
       "jsRender": "{{parameters.jsRender}}",
       "targetSelector": "{{parameters.targetSelector}}",
       "removeSelectors": "{{parameters.removeSelectors}}",
-      "timeout": "{{parameters.timeout}}"
+      "timeout": "{{parameters.timeout}}",
+      "proxy": "{{if(parameters.country, pick(parameters, 'country'), undefined)}}",
+      "cookies": "{{if(length(ifempty(parameters.cookies, emptyarray)) > 0, parameters.cookies, undefined)}}"
     },
     "qs": {
       "async": "{{if(parameters.mode === 'async', true, undefined)}}"

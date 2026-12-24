@@ -92,8 +92,19 @@ export const storage = {
       'Could not read stored content (HTTP {{statusCode}}). Query the task again and map its latest reference.',
   },
 };
-export const mapFields = (fields) =>
-  Object.fromEntries(fields.map((f) => [f.name, iml('parameters.' + f.name)]));
+// Both transports use the same target options. Never forward the form wholesale.
+export const targetOptions = {
+  proxy: iml("if(parameters.country, pick(parameters, 'country'), undefined)"),
+  cookies: iml('if(length(ifempty(parameters.cookies, emptyarray)) > 0, parameters.cookies, undefined)'),
+};
+export const mapFields = (fields) => ({
+  ...Object.fromEntries(
+    fields
+      .filter((f) => !['country', 'cookies'].includes(f.name))
+      .map((f) => [f.name, iml('parameters.' + f.name)]),
+  ),
+  ...targetOptions,
+});
 export const pageContent = (prefix) =>
   Object.fromEntries(
     ['title', 'markdown', 'html', 'markdownRef', 'htmlRef', 'links', 'truncated', 'metadata'].map((key) => [

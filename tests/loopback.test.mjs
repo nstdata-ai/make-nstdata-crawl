@@ -236,3 +236,28 @@ test('loopback: compare requests from generated sections with Nstdata Node SDK 2
   assert.equal(calls.length, 11);
   assert.deepEqual(appRequests, calls);
 });
+
+test('loopback: country and cookie wire format matches the SDK for both endpoints', async (t) => {
+  const { run, calls, baseURL } = await service(t);
+  const cookies = [
+    {
+      name: 'example',
+      value: 'sample+123=',
+      domain: 'example.org',
+      path: '/',
+      secure: true,
+      httpOnly: false,
+    },
+    { name: 'lang', value: 'en' },
+  ];
+  const settings = { country: 'gb', cookies };
+  await run('scrapePage', { ...scrape, ...settings });
+  await run('startCrawl', { ...site, ...settings });
+  const appRequests = calls.splice(0);
+  const client = new NstDataClient('test-only', { baseURL, timeoutMs: 5000 });
+  const target = { proxy: { country: 'gb' }, cookies };
+  await client.submitScrapeTaskSync({ ...scrape, ...target });
+  await client.submitCrawlTask({ ...site, ...target });
+  assert.equal(calls.length, 2);
+  assert.deepEqual(appRequests, calls);
+});

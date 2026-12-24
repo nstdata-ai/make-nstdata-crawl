@@ -67,6 +67,252 @@
     "advanced": true
   },
   {
+    "name": "country",
+    "label": "Proxy country",
+    "type": "select",
+    "advanced": true,
+    "editable": true,
+    "options": [
+      {
+        "value": "ar",
+        "label": "Argentina (AR)"
+      },
+      {
+        "value": "au",
+        "label": "Australia (AU)"
+      },
+      {
+        "value": "at",
+        "label": "Austria (AT)"
+      },
+      {
+        "value": "be",
+        "label": "Belgium (BE)"
+      },
+      {
+        "value": "br",
+        "label": "Brazil (BR)"
+      },
+      {
+        "value": "ca",
+        "label": "Canada (CA)"
+      },
+      {
+        "value": "cl",
+        "label": "Chile (CL)"
+      },
+      {
+        "value": "co",
+        "label": "Colombia (CO)"
+      },
+      {
+        "value": "dk",
+        "label": "Denmark (DK)"
+      },
+      {
+        "value": "eg",
+        "label": "Egypt (EG)"
+      },
+      {
+        "value": "fi",
+        "label": "Finland (FI)"
+      },
+      {
+        "value": "fr",
+        "label": "France (FR)"
+      },
+      {
+        "value": "de",
+        "label": "Germany (DE)"
+      },
+      {
+        "value": "hk",
+        "label": "Hong Kong (HK)"
+      },
+      {
+        "value": "in",
+        "label": "India (IN)"
+      },
+      {
+        "value": "id",
+        "label": "Indonesia (ID)"
+      },
+      {
+        "value": "ie",
+        "label": "Ireland (IE)"
+      },
+      {
+        "value": "il",
+        "label": "Israel (IL)"
+      },
+      {
+        "value": "it",
+        "label": "Italy (IT)"
+      },
+      {
+        "value": "jp",
+        "label": "Japan (JP)"
+      },
+      {
+        "value": "my",
+        "label": "Malaysia (MY)"
+      },
+      {
+        "value": "mx",
+        "label": "Mexico (MX)"
+      },
+      {
+        "value": "nl",
+        "label": "Netherlands (NL)"
+      },
+      {
+        "value": "nz",
+        "label": "New Zealand (NZ)"
+      },
+      {
+        "value": "no",
+        "label": "Norway (NO)"
+      },
+      {
+        "value": "ph",
+        "label": "Philippines (PH)"
+      },
+      {
+        "value": "pl",
+        "label": "Poland (PL)"
+      },
+      {
+        "value": "pt",
+        "label": "Portugal (PT)"
+      },
+      {
+        "value": "sa",
+        "label": "Saudi Arabia (SA)"
+      },
+      {
+        "value": "sg",
+        "label": "Singapore (SG)"
+      },
+      {
+        "value": "za",
+        "label": "South Africa (ZA)"
+      },
+      {
+        "value": "kr",
+        "label": "South Korea (KR)"
+      },
+      {
+        "value": "es",
+        "label": "Spain (ES)"
+      },
+      {
+        "value": "se",
+        "label": "Sweden (SE)"
+      },
+      {
+        "value": "ch",
+        "label": "Switzerland (CH)"
+      },
+      {
+        "value": "tw",
+        "label": "Taiwan (TW)"
+      },
+      {
+        "value": "th",
+        "label": "Thailand (TH)"
+      },
+      {
+        "value": "tr",
+        "label": "Türkiye (TR)"
+      },
+      {
+        "value": "ae",
+        "label": "United Arab Emirates (AE)"
+      },
+      {
+        "value": "gb",
+        "label": "United Kingdom (GB)"
+      },
+      {
+        "value": "us",
+        "label": "United States (US)"
+      },
+      {
+        "value": "vn",
+        "label": "Vietnam (VN)"
+      }
+    ],
+    "validate": {
+      "pattern": "^[A-Za-z]{2}$"
+    },
+    "help": "Choose a preferred exit country or map a two-letter code such as jp or gb. Leave blank for automatic routing. Availability depends on the service."
+  },
+  {
+    "name": "cookies",
+    "label": "Custom cookies",
+    "type": "array",
+    "advanced": true,
+    "validate": {
+      "maxItems": 100
+    },
+    "help": "Add up to 100 cookies for authorized targets. Map sensitive values at runtime. Saved inputs, run history and exports may reveal them. Restrict each cookie to the intended domain and path.",
+    "spec": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "text",
+        "required": true,
+        "validate": {
+          "pattern": "^[!#$%&'*+.^_|~0-9A-Za-z\\x60-]+$",
+          "max": 8192
+        }
+      },
+      {
+        "name": "value",
+        "label": "Value",
+        "type": "text",
+        "required": true,
+        "validate": {
+          "pattern": "^[^\\r\\n\\x00;]+$",
+          "max": 8192
+        },
+        "help": "Use the cookie value only. This field is plain text."
+      },
+      {
+        "name": "domain",
+        "label": "Domain",
+        "type": "text",
+        "validate": {
+          "pattern": "^\\.?[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*$",
+          "max": 253
+        },
+        "help": "For example, shop.example.org. Omit the scheme and port."
+      },
+      {
+        "name": "path",
+        "label": "Path",
+        "type": "text",
+        "validate": {
+          "pattern": "^/[^\\r\\n\\x00;]*$",
+          "max": 8192
+        },
+        "help": "For example, / or /products/."
+      },
+      {
+        "name": "secure",
+        "label": "Secure",
+        "type": "boolean",
+        "help": "Send this cookie over HTTPS only."
+      },
+      {
+        "name": "httpOnly",
+        "label": "HTTP only",
+        "type": "boolean",
+        "help": "Restrict access from page scripts."
+      }
+    ]
+  },
+  {
     "name": "jsRender",
     "label": "JavaScript rendering",
     "type": "collection",

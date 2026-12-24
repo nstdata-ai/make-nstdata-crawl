@@ -15,6 +15,15 @@ Keep each task in the same workspace. Enter credentials only in the connection d
 2. For a slow page, choose **Return a task ID**. Map the ID into **Get a scrape result** with the same authentication method. If the task is still processing, check the same ID later.
 3. Once completed, check the page title and content. Verify that the result is the page you requested before storing it.
 
+## Proxy country and custom cookies
+
+In advanced settings on **Scrape a page** or **Start a crawl**, including both OAuth versions, you can set either option independently.
+
+- **Proxy country** requests a preferred exit country. Choose an entry or map a two-letter code such as `us`, `jp` or `gb`. Leave it blank for automatic routing. Availability varies.
+- **Custom cookies** accepts up to 100 items. Enter **Name** and **Value** separately, for example `layout` and `compact`. Optional fields are **Domain**, **Path**, **Secure** and **HTTP only**. Use a hostname for Domain and start Path with `/`.
+
+Set these options on the original submission. To change them, start a new task. Use cookies only for sites you have permission to access. Values are plain text. Use a trusted runtime mapping for sensitive values, limit history access and remove private data before sharing a blueprint.
+
 ## Crawl a website
 
 1. Use **Start a crawl** with a small page budget and depth. Choose the OAuth variant if applicable.

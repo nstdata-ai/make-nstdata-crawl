@@ -43,6 +43,85 @@ export const content = [
   field('htmlRef', 'HTML reference'),
   field('truncated', 'Truncated', 'boolean'),
 ];
+// Common shortcuts. A mapped two-letter country is not limited to the menu.
+const countries = [
+  ['ar', 'Argentina'],
+  ['au', 'Australia'],
+  ['at', 'Austria'],
+  ['be', 'Belgium'],
+  ['br', 'Brazil'],
+  ['ca', 'Canada'],
+  ['cl', 'Chile'],
+  ['co', 'Colombia'],
+  ['dk', 'Denmark'],
+  ['eg', 'Egypt'],
+  ['fi', 'Finland'],
+  ['fr', 'France'],
+  ['de', 'Germany'],
+  ['hk', 'Hong Kong'],
+  ['in', 'India'],
+  ['id', 'Indonesia'],
+  ['ie', 'Ireland'],
+  ['il', 'Israel'],
+  ['it', 'Italy'],
+  ['jp', 'Japan'],
+  ['my', 'Malaysia'],
+  ['mx', 'Mexico'],
+  ['nl', 'Netherlands'],
+  ['nz', 'New Zealand'],
+  ['no', 'Norway'],
+  ['ph', 'Philippines'],
+  ['pl', 'Poland'],
+  ['pt', 'Portugal'],
+  ['sa', 'Saudi Arabia'],
+  ['sg', 'Singapore'],
+  ['za', 'South Africa'],
+  ['kr', 'South Korea'],
+  ['es', 'Spain'],
+  ['se', 'Sweden'],
+  ['ch', 'Switzerland'],
+  ['tw', 'Taiwan'],
+  ['th', 'Thailand'],
+  ['tr', 'Türkiye'],
+  ['ae', 'United Arab Emirates'],
+  ['gb', 'United Kingdom'],
+  ['us', 'United States'],
+  ['vn', 'Vietnam'],
+];
+const requestSettings = () => [
+  field('country', 'Proxy country', 'select', {
+    advanced: true,
+    editable: true,
+    options: countries.map(([value, label]) => ({ value, label: label + ' (' + value.toUpperCase() + ')' })),
+    validate: { pattern: '^[A-Za-z]{2}$' },
+    help: 'Choose a preferred exit country or map a two-letter code such as jp or gb. Leave blank for automatic routing. Availability depends on the service.',
+  }),
+  field('cookies', 'Custom cookies', 'array', {
+    advanced: true,
+    validate: { maxItems: 100 },
+    help: 'Add up to 100 cookies for authorized targets. Map sensitive values at runtime. Saved inputs, run history and exports may reveal them. Restrict each cookie to the intended domain and path.',
+    spec: [
+      input('name', 'Name', 'text', {
+        validate: { pattern: "^[!#$%&'*+.^_|~0-9A-Za-z\\x60-]+$", max: 8192 },
+      }),
+      input('value', 'Value', 'text', {
+        validate: { pattern: '^[^\\r\\n\\x00;]+$', max: 8192 },
+        help: 'Use the cookie value only. This field is plain text.',
+      }),
+      field('domain', 'Domain', 'text', {
+        validate: { pattern: '^\\.?[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*$', max: 253 },
+        help: 'For example, shop.example.org. Omit the scheme and port.',
+      }),
+      field('path', 'Path', 'text', {
+        validate: { pattern: '^/[^\\r\\n\\x00;]*$', max: 8192 },
+        help: 'For example, / or /products/.',
+      }),
+      field('secure', 'Secure', 'boolean', { help: 'Send this cookie over HTTPS only.' }),
+      field('httpOnly', 'HTTP only', 'boolean', { help: 'Restrict access from page scripts.' }),
+    ],
+  }),
+];
+
 export const pageFields = (site) => [
   input('url', site ? 'Start URL' : 'Page URL', 'url', {
     help: site
@@ -68,6 +147,7 @@ export const pageFields = (site) => [
       ? 'Leave off to keep navigation links for discovery.'
       : 'Exclude navigation and other secondary content.',
   ),
+  ...requestSettings(),
   field('jsRender', 'JavaScript rendering', 'collection', {
     advanced: true,
     help: 'Leave empty for normal requests. Configure a wait for a dynamic page.',

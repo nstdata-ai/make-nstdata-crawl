@@ -31,6 +31,34 @@ Add **Scrape a page** to the canvas and enter the settings below. You can follow
 
 Choose **Run once**, open the bubble above the module and inspect **Output → Bundle 1**. Look for `completed`, the expected title and readable text. [Illustrative result](../examples/results/page.json). In the next module, click a text field and select the **Markdown** output from the previous step.
 
+### Proxy country and custom cookies
+
+Open **Advanced settings** on the module that creates the task. Use **Scrape a page** or **Start a crawl** with an API key, or the corresponding **(OAuth)** module. Settings apply when the task starts. A later status check or content read keeps the original task.
+
+1. Set **Proxy country** to **Japan (JP)** or turn on mapping and enter a two-letter code such as `jp`. Use `gb` for the United Kingdom. Other codes can be mapped even when absent from the menu. A code requests a country. Availability, browser language, shipping postcode and final currency can differ.
+2. Under **Custom cookies**, add an item. Set **Name** to `layout` and **Value** to `compact`. Add a second item for `language` and `en`. The module accepts up to 100 individual rows. Do not paste a full Cookie header into one field.
+3. Use an authorized site that displays the selected preferences. For a crawl, start with **Maximum pages** set to 2. Check the returned URLs and compare each page with the same request without cookies. The site must recognize the names you use.
+
+| Optional field | Example | Effect |
+| --- | --- | --- |
+| Domain | `shop.example.org` | Hostname without scheme, port or path. Use the narrowest suitable domain. |
+| Path | `/products/` | Restrict the cookie to matching paths. Use `/` for the whole site. |
+| Secure | Yes | Send over HTTPS only. |
+| HTTP only | Yes | Keep the cookie inaccessible to page scripts. |
+
+To map the entire array, use a list of objects with these exact property names. This example uses synthetic preferences. Replace the hostname with your authorized target.
+
+```json
+[
+  {"name": "layout", "value": "compact", "domain": "shop.example.org", "path": "/", "secure": true, "httpOnly": true},
+  {"name": "language", "value": "en"}
+]
+```
+
+Cookie values are plain text in module inputs. Use runtime mapping for sensitive values, restrict access to run history and inspect the blueprint before sharing. Never send login cookies to public testing services. [Data handling](../PRIVACY.md)
+
+If a preference is missing, verify the hostname after redirects, path, HTTPS and whether the page reads it from JavaScript. If the request fails, check the country code and remove incomplete cookie rows. Blank settings are omitted.
+
 ### Slow or dynamic pages
 
 For a page that needs JavaScript, open advanced settings and set **JavaScript rendering → Wait (milliseconds)** to `3000` as a starting point. Confirm the expected content appeared. A verification page or a cookie notice can also produce HTTP 200.

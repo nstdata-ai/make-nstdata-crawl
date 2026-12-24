@@ -31,6 +31,34 @@
 
 点击 **Run once**，打开模块上方的气泡，查看 **Output → Bundle 1**。核对状态是否为 `completed`，标题和正文是否符合预期。[查看示意输出](../examples/results/page.json)。在下游模块中点击文本输入框，选择上个模块输出的 **Markdown** 即可传递正文。
 
+### 指定代理国家和自定义 Cookie
+
+打开新建任务模块的 **Advanced settings**。API Key 使用 **Scrape a page** 或 **Start a crawl**，OAuth 选择同名的 **(OAuth)** 模块。参数在提交时生效。查询进度和读取正文时沿用原任务。
+
+1. **Proxy country** 选择 **Japan (JP)**，或打开映射，传入 `jp` 等两位国家代码。英国使用 `gb`。菜单未列出的国家也可以映射代码。实际出口取决于服务可用性，网页语言、配送邮编和显示币种仍可能不同。
+2. 在 **Custom cookies** 下添加一项，**Name** 填 `layout`，**Value** 填 `compact`。再添加一项，分别填 `language` 和 `en`。最多添加 100 条。请逐条填写，避免把整段 Cookie 请求头粘进一个字段。
+3. 选择有权访问、能展示偏好设置的站点。整站测试时先将 **Maximum pages** 设为 2。检查实际返回的网址，将各页面与不传 Cookie 的结果对照。测试时请使用目标站点能识别的名称。
+
+| 可选字段 | 示例 | 作用 |
+| --- | --- | --- |
+| Domain | `shop.example.org` | 填写主机名，省略协议、端口和路径。尽量缩小适用域名范围。 |
+| Path | `/products/` | 仅对匹配的路径生效。整个站点使用 `/`。 |
+| Secure | Yes | 仅通过 HTTPS 发送。 |
+| HTTP only | Yes | 限制页面脚本读取该 Cookie。 |
+
+映射整个数组时，请按下面的字段名传入对象列表。这里使用模拟偏好值，域名需替换为实际获授权的目标。
+
+```json
+[
+  {"name": "layout", "value": "compact", "domain": "shop.example.org", "path": "/", "secure": true, "httpOnly": true},
+  {"name": "language", "value": "en"}
+]
+```
+
+Cookie 值在模块中是普通文本。敏感值应在运行时映射，限制运行历史的访问权限，分享蓝图前检查导出内容。请勿向公共测试服务提交登录 Cookie。[数据处理说明](../PRIVACY.zh-CN.md)
+
+偏好没有生效时，检查重定向后的域名、路径、HTTPS 和站点是否依靠 JavaScript 读取 Cookie。请求失败时，核对国家代码并删除未填完整的 Cookie 行。两项留空时，不会发送对应参数。
+
 ### 动态页面或处理时间较长
 
 需要 JavaScript 的页面可以在高级设置中找到 **JavaScript rendering → Wait (milliseconds)**，先设为 `3000`，再核对目标字段是否出现。验证页或 Cookie 通知也可能返回 HTTP 200。

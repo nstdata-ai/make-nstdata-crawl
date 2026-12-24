@@ -14,7 +14,9 @@
     "timeout": "{{parameters.timeout}}",
     "includeUrls": "{{parameters.includeUrls}}",
     "excludeUrls": "{{parameters.excludeUrls}}",
-    "ignoreQuery": "{{parameters.ignoreQuery}}"
+    "ignoreQuery": "{{parameters.ignoreQuery}}",
+    "proxy": "{{if(parameters.country, pick(parameters, 'country'), undefined)}}",
+    "cookies": "{{if(length(ifempty(parameters.cookies, emptyarray)) > 0, parameters.cookies, undefined)}}"
   },
   "response": {
     "type": "json",

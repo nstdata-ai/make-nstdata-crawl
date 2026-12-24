@@ -21,6 +21,12 @@
 
 [分步配置教程](docs/install.zh-CN.md) · [下载仓库 ZIP](https://github.com/nstdata-ai/make-nstdata-crawl/archive/refs/heads/main.zip) · [查看输出示例](examples/results/page.json)
 
+## 指定代理国家和自定义 Cookie
+
+打开 **Scrape a page** 或 **Start a crawl** 的高级设置，两种认证方式都可用。**Proxy country** 支持下拉选择或映射两位国家代码，例如 `jp`。在 **Custom cookies** 中逐条添加 Cookie。两项均可留空，原有场景无需修改。
+
+建议用 `layout=compact` 等无敏感信息的偏好值测试。固定填写的内容可能出现在导出的场景中。[配置示例](docs/install.zh-CN.md#指定代理国家和自定义-cookie) · [数据处理说明](PRIVACY.zh-CN.md)
+
 ## 亚马逊竞品价格监控
 
 [下载完整版 Make 工作流](examples/workflows/amazon-monitor-gmail.blueprint.json) · [配置 Google Sheets 和 Gmail](docs/amazon.zh-CN.md)

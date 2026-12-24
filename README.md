@@ -21,6 +21,12 @@
 
 [Walk through the setup](docs/install.en.md) · [Download the source ZIP](https://github.com/nstdata-ai/make-nstdata-crawl/archive/refs/heads/main.zip) · [See sample output](examples/results/page.json)
 
+## Choose a proxy country and send cookies
+
+In **Scrape a page** or **Start a crawl**, open advanced settings. The same fields are available in the **(OAuth)** modules. Choose **Proxy country** or map a two-letter code such as `jp`. In **Custom cookies**, add one item per cookie. Leave both fields blank to keep the existing behavior.
+
+Use a non-sensitive preference such as `layout=compact` for tests. Saved module fields are visible in exported scenarios. [Setup and examples](docs/install.en.md#proxy-country-and-custom-cookies) · [Data handling](PRIVACY.md)
+
 ## Amazon competitor price monitor
 
 [Download the Make blueprint](examples/workflows/amazon-monitor-gmail.blueprint.json) · [Set up Google Sheets and Gmail](docs/amazon.en.md)

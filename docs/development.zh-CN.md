@@ -24,6 +24,21 @@ npm run upload
 - 修改 [monitor](../monitor) 或[工作流生成脚本](../scripts/blueprints.mjs)后执行 `npm run examples`，重新生成完整版蓝图和 [Google Sheets 建表请求正文](google-sheets-request.json)。若要匹配不同的技术标识，执行 `npm run examples -- --app-id my-crawl-v1`，把示例 ID 换成实际值。
 - [USAGE.md](../USAGE.md) 用作应用内英文帮助。[原始图标](../assets/nstdata.png)沿用 Dify 集成的 PNG。[512 像素版](../assets/make-icon.png)按 [Make 图标要求](https://developers.make.com/custom-apps-documentation/create-your-first-app/app-logo)调整尺寸。
 
+## 0.4.0 的代理和 Cookie 参数
+
+四个提交任务的模块共用[表单字段](../src/fields.mjs)和[请求映射](../src/common.mjs)。可选的 `country` 是支持映射的下拉框。`cookies` 数组最多包含 100 个对象。每项必填 `name` 和 `value`，可选 `domain`、`path`、`secure` 和 `httpOnly`。后两项应传布尔值。国家和 Cookie 可分别留空，空项不会随请求发出。
+
+| 模块 | 提交入口 | 代理国家 | Cookie 数组 |
+| --- | --- | --- | --- |
+| Scrape a page | REST `POST /api/v1/crawl/scrape` | `proxy.country` | `cookies` |
+| Start a crawl | REST `POST /api/v1/crawl` | `proxy.country` | `cookies` |
+| Scrape a page (OAuth) | MCP `nstdata_crawl_scrape` | `options.proxy.country` | `options.cookies` |
+| Start a crawl (OAuth) | MCP `nstdata_crawl_start` | `options.proxy.country` | `options.cookies` |
+
+目标站点的 Cookie 不应写进 Nstdata 认证请求头。查询任务和读取正文沿用原任务，无需再次传入这些参数。参考 [Crawl 常见问题](https://docs.nstdata.io/docs/help-center/crawl)、[REST 工作流程](https://docs.nstdata.io/docs/crawl/workflow)和[托管 MCP](https://docs.nstdata.io/docs/mcp-server/remote)。
+
+更新已有私有 v1 应用时，核对上述四个模块的 `expect.json` 和 `api.json`，同时更新两类配置，保留现有连接绑定，并同步应用内说明。在有权测试的站点分别执行带模拟 Cookie 和不带 Cookie 的请求，单独核对代理出口，再检查限定路径的 Cookie 是否在子页面生效。本地测试校验请求结构和 SDK 一致性，Make 已保存场景仍需单独验证。
+
 ## 准备 OAuth
 
 为当前环境在 Nstdata Crawl 授权服务登记一个独立的**公共客户端**。如果还没有客户端 ID，可[联系 Nstdata](mailto:developer@nstdata.io)。客户端需要支持授权码、PKCE（S256）和刷新令牌。[Make 回调](https://developers.make.com/custom-apps-documentation/app-components/connections/oauth2)使用 `{{oauth.makeRedirectUri}}`，对应 `https://www.make.com/oauth/cb/app`。资源为 `https://mcp.nstdata.io/crawl`，权限为 `crawl:use offline_access`。

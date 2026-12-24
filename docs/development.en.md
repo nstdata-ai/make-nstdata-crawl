@@ -24,6 +24,21 @@ With no flags, `npm run upload` only checks a local plan. No Make account or Nst
 - Edit [monitor](../monitor) or the [blueprint generator](../scripts/blueprints.mjs) and run `npm run examples` to regenerate the monitor and its [Google Sheets request body](google-sheets-request.json). Use `npm run examples -- --app-id my-crawl-v1` for a local copy with your technical app ID.
 - [USAGE.md](../USAGE.md) supplies the English in-app help. The [original icon](../assets/nstdata.png) is shared with the Dify integration. The [512 px PNG](../assets/make-icon.png) is sized for [Make's logo requirements](https://developers.make.com/custom-apps-documentation/create-your-first-app/app-logo).
 
+## Target settings in 0.4.0
+
+The four task submission forms share [field definitions](../src/fields.mjs) and [request mappings](../src/common.mjs). The optional `country` field is a mappable select. The `cookies` array contains up to 100 objects. Each row requires `name` and `value`, with optional `domain`, `path`, `secure` and `httpOnly`. Keep the boolean values typed. Leave either setting blank to omit it.
+
+| Module | Submission | Proxy country | Cookie array |
+| --- | --- | --- | --- |
+| Scrape a page | REST `POST /api/v1/crawl/scrape` | `proxy.country` | `cookies` |
+| Start a crawl | REST `POST /api/v1/crawl` | `proxy.country` | `cookies` |
+| Scrape a page (OAuth) | MCP `nstdata_crawl_scrape` | `options.proxy.country` | `options.cookies` |
+| Start a crawl (OAuth) | MCP `nstdata_crawl_start` | `options.proxy.country` | `options.cookies` |
+
+Keep target cookies out of the Nstdata authentication headers. The lookup and content modules reuse the original task without receiving the submission options. See the [Crawl FAQ](https://docs.nstdata.io/docs/help-center/crawl), [REST workflow](https://docs.nstdata.io/docs/crawl/workflow) and [hosted MCP](https://docs.nstdata.io/docs/mcp-server/remote).
+
+For an existing private v1 installation, compare the `expect.json` and `api.json` sections of these four modules. Apply both sections together, preserve the connection bindings and update the in-app guide. Run the same task with and without synthetic cookies against an authorized test site. Verify the observed country independently, then verify a linked page with a restricted cookie path. The local tests check the payload and SDK contract. They cannot verify a saved Make scenario.
+
 ## Prepare OAuth
 
 Register a dedicated **public client** with the Nstdata Crawl authorization service for your environment. Contact [Nstdata](mailto:developer@nstdata.io) if you need an ID. The client must support authorization code with PKCE (S256), refresh tokens and the [Make callback](https://developers.make.com/custom-apps-documentation/app-components/connections/oauth2) `https://www.make.com/oauth/cb/app` used by `{{oauth.makeRedirectUri}}`. The resource is `https://mcp.nstdata.io/crawl` and scopes are `crawl:use offline_access`.

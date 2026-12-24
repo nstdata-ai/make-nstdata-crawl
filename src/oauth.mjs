@@ -1,5 +1,5 @@
 // The deployer injects the registered public client ID in memory.
-import { flags, iml, moduleDef, pageContent, failed } from './common.mjs';
+import { flags, iml, moduleDef, pageContent, failed, targetOptions } from './common.mjs';
 import { field, input, number, select, crawlId } from './fields.mjs';
 import { scrape, getResult } from './scrape.mjs';
 import { start, progress, pages } from './crawl.mjs';
@@ -196,7 +196,10 @@ const param = (key) => iml('parameters.' + key);
 const byName = (keys, fn = param) => Object.fromEntries(keys.map((key) => [key, fn(key)]));
 const commonArgs = {
   ...byName(['url', 'formats']),
-  options: byName(['onlyMainContent', 'targetSelector', 'removeSelectors', 'timeout', 'jsRender']),
+  options: {
+    ...byName(['onlyMainContent', 'targetSelector', 'removeSelectors', 'timeout', 'jsRender']),
+    ...targetOptions,
+  },
 };
 const expect = (mod) =>
   structuredClone(mod.expect.filter((f) => f.name !== 'resolveRefs')).map((f) => {
