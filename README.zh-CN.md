@@ -1,8 +1,17 @@
 <p align="center">
-  <img src="docs/images/nstdata-banner.png" width="960" alt="Nstdata · Power AI Agent with Internet Data">
+  <img src="docs/images/nstdata-make.png" width="380" alt="Nstdata × Make">
 </p>
 
 <h1 align="center">Nstdata Crawl for Make</h1>
+
+<p align="center">
+  <a href="package.json"><img src="https://img.shields.io/badge/version-v0.4.0-2854D7" alt="版本 v0.4.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-14785D" alt="MIT 许可证"></a>
+  <a href="docs/install.zh-CN.md"><img src="https://img.shields.io/badge/Make-integration-8200FA" alt="Make 集成"></a>
+  <a href="USAGE.zh-CN.md"><img src="https://img.shields.io/badge/modules-13-2854D7" alt="13 个模块"></a>
+  <a href="docs/install.zh-CN.md#1-创建连接"><img src="https://img.shields.io/badge/auth-OAuth%202.0-6242BD" alt="OAuth 2.0"></a>
+  <a href="docs/install.zh-CN.md#1-创建连接"><img src="https://img.shields.io/badge/auth-API%20Key-14785D" alt="API Key"></a>
+</p>
 
 <p align="center">在 Make 中把网页转成 Markdown，按页读取网站内容，或用 Google Sheets 跟踪竞品价格。</p>
 
@@ -10,7 +19,7 @@
   <a href="README.md">English</a> · <b>简体中文</b> · <a href="docs/install.zh-CN.md">快速开始</a> · <a href="examples/workflows/README.zh-CN.md">亚马逊工作流</a> · <a href="docs/amazon.zh-CN.md">竞品监控教程</a>
 </p>
 
-> **当前可用范围** · Make App 处于私有测试阶段，尚未在 Make 集成市场上架。请在已安装该应用的组织中使用，或按[开发指南](docs/development.zh-CN.md)部署私有副本。导入工作流蓝图只会创建场景，应用需要单独安装。
+> **上架进度** · Nstdata Crawl 已提交 Make 审核，尚未在官方集成市场上架。现阶段可在已安装该应用的 Make 组织中使用，或按[开发指南](docs/development.zh-CN.md)部署私有副本。导入工作流蓝图只会创建场景，应用需要单独安装。
 
 ## 用一个网址获取 Markdown
 
@@ -58,3 +67,7 @@ REST 列表模块会逐页输出结果包。OAuth 批量模块一次输出一个
 [构建与测试](docs/development.zh-CN.md) · [数据处理说明](PRIVACY.zh-CN.md) · [REST 文档](https://docs.nstdata.io/docs/crawl/workflow) · [远程 MCP](https://docs.nstdata.io/docs/mcp-server/remote) · [技术支持](mailto:developer@nstdata.io)
 
 [MIT 许可证](LICENSE) · [第三方许可说明](NOTICE.md)
+
+<p align="center">
+  <img src="docs/images/nstdata-banner.png" width="960" alt="Nstdata · Power AI Agent with Internet Data">
+</p>

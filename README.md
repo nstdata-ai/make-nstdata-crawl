@@ -1,8 +1,17 @@
 <p align="center">
-  <img src="docs/images/nstdata-banner.png" width="960" alt="Nstdata · Power AI Agent with Internet Data">
+  <img src="docs/images/nstdata-make.png" width="380" alt="Nstdata × Make">
 </p>
 
 <h1 align="center">Nstdata Crawl for Make</h1>
+
+<p align="center">
+  <a href="package.json"><img src="https://img.shields.io/badge/version-v0.4.0-2854D7" alt="Version v0.4.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-14785D" alt="MIT license"></a>
+  <a href="docs/install.en.md"><img src="https://img.shields.io/badge/Make-integration-8200FA" alt="Make integration"></a>
+  <a href="USAGE.md"><img src="https://img.shields.io/badge/modules-13-2854D7" alt="13 modules"></a>
+  <a href="docs/install.en.md#1-connect-once"><img src="https://img.shields.io/badge/auth-OAuth%202.0-6242BD" alt="OAuth 2.0"></a>
+  <a href="docs/install.en.md#1-connect-once"><img src="https://img.shields.io/badge/auth-API%20Key-14785D" alt="API Key"></a>
+</p>
 
 <p align="center">Turn a URL into Markdown, crawl a site page by page, or track changes in product prices.</p>
 
@@ -10,7 +19,7 @@
   <b>English</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="docs/install.en.md">Quick start</a> · <a href="examples/workflows/README.md">Amazon workflow</a> · <a href="docs/amazon.en.md">Price monitoring</a>
 </p>
 
-> **Availability** · The Make app is in private testing. This repository contains the app source and one Amazon monitoring blueprint. You need access to a Make organization with the custom app installed, or you can [build a private copy](docs/development.en.md). A blueprint imports a scenario and does not install the app.
+> **Availability** · Nstdata Crawl has been submitted for review and is not yet listed in the Make app directory. You can use the app in a Make organization that already has it installed or [build a private copy](docs/development.en.md). Importing a blueprint creates a scenario. You still need to install the app separately.
 
 ## Get Markdown from a page
 
@@ -58,3 +67,7 @@ A new scrape or crawl can consume Nstdata credits. Keep the task ID and check th
 [Build and test](docs/development.en.md) · [Data handling](PRIVACY.md) · [REST API](https://docs.nstdata.io/docs/crawl/workflow) · [Remote MCP](https://docs.nstdata.io/docs/mcp-server/remote) · [Support](mailto:developer@nstdata.io)
 
 [MIT license](LICENSE) · [Third-party notices](NOTICE.md)
+
+<p align="center">
+  <img src="docs/images/nstdata-banner.png" width="960" alt="Nstdata · Power AI Agent with Internet Data">
+</p>

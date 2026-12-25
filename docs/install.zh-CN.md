@@ -4,7 +4,7 @@
 
 <img src="../assets/nstdata.png" alt="Nstdata" width="86" align="right">
 
-**准备条件**　当前 Make 组织已安装私有 App，Nstdata 工作区有 Crawl 权限。新建一个空白场景并保持调度关闭。如果在模块选择器里搜不到，请确认组织，或按[开发指南](development.zh-CN.md)部署私有副本。GitHub 下载包包含源码和亚马逊竞品监控工作流。
+**准备条件**　当前 Make 组织已安装 Nstdata Crawl，Nstdata 工作区有 Crawl 权限。新建一个空白场景并保持调度关闭。如果在模块选择器里搜不到，请确认组织，或按[开发指南](development.zh-CN.md)部署私有副本。GitHub 下载包包含源码和亚马逊竞品监控工作流。
 
 ## 1. 创建连接
 

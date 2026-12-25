@@ -6,7 +6,9 @@ Nstdata Crawl for Make 采用 [MIT 许可证](LICENSE)。第三方组件保留�
 
 ## Brand assets
 
-The [original icon](assets/nstdata.png) and [banner](docs/images/nstdata-banner.png) are shared with the [Nstdata Dify integration](https://github.com/nstdata-ai/dify-plugin-nstdata-crawl). The [Make icon](assets/make-icon.png) is a resized copy of the original.
+The [original icon](assets/nstdata.png) and [banner](docs/images/nstdata-banner.png) are shared with the [Nstdata Dify integration](https://github.com/nstdata-ai/dify-plugin-nstdata-crawl). The [app icon used in Make](assets/make-icon.png) is a resized copy of the original.
+
+The [README header](docs/images/nstdata-make.png) displays the [Nstdata logo](https://www.nstdata.io/icons/nstdata-logo-with-text.webp) and the logo from the [Make website](https://www.make.com/) to identify the integration. Each brand belongs to its respective owner.
 
 ## Third-party components
 

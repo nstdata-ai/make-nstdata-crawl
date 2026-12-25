@@ -4,7 +4,7 @@
 
 <img src="../assets/nstdata.png" alt="Nstdata" width="86" align="right">
 
-**You need** a Make organization with access to the private app and an Nstdata workspace with Crawl access. Start with an empty scenario and keep scheduling off. If the app is missing from the module picker, check the organization or follow the [private build guide](development.en.md). The GitHub ZIP includes the source code and the Amazon monitoring workflow.
+**You need** a Make organization with Nstdata Crawl installed and an Nstdata workspace with Crawl access. Start with an empty scenario and keep scheduling off. If the app is missing from the module picker, check the organization or follow the [private build guide](development.en.md). The GitHub ZIP includes the source code and the Amazon monitoring workflow.
 
 ## 1. Connect once
 
