@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/nstdata-make.png" width="380" alt="Nstdata × Make">
+  <img src="docs/images/nstdata-make.png" width="620" alt="Nstdata × Make">
 </p>
 
 <h1 align="center">Nstdata Crawl for Make</h1>
